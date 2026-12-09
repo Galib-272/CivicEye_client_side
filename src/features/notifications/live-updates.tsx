@@ -15,7 +15,8 @@ export function LiveUpdates() {
   const queryClient = useQueryClient();
 
   useEffect(() => {
-    const socket = io(parsePublicEnv().NEXT_PUBLIC_API_URL, {
+    const env = parsePublicEnv();
+    const socket = io(env.NEXT_PUBLIC_REALTIME_URL ?? env.NEXT_PUBLIC_API_URL, {
       path: '/socket.io',
       transports: ['websocket'],
       auth: (send) => {

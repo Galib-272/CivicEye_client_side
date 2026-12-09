@@ -10,6 +10,10 @@ The API lives in a separate repository: [CivicEye_server_side](https://github.co
 > organization administration, organization workspaces and invitations, in English and Bangla.
 > Reporting and maps come in later phases.
 
+## Deployment
+
+Hosted on Vercel; `/api/*` is forwarded to the API (`API_PROXY_TARGET`, see `next.config.ts`). Step-by-step guide: `civiceye_server_side/docs/deploy.md`.
+
 ## Stack
 
 Next.js (App Router) · React · TypeScript · Tailwind CSS · next-intl (English and Bangla) ·

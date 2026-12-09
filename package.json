@@ -58,5 +58,8 @@
   "description": "CivicEye frontend: Next.js App Router web application.",
   "engines": {
     "node": ">=24"
+  },
+  "overrides": {
+    "ws": "8.23.1"
   }
 }

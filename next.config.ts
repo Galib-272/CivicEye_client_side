@@ -13,6 +13,15 @@ const securityHeaders = [
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(self)' },
 ];
 
+/**
+ * Hosted deployments (website on Vercel, API on Render): the browser calls this site's own
+ * /api/*, and Vercel forwards it to the API. The session cookie then belongs to this site,
+ * so browsers that block third-party cookies still keep people signed in.
+ * Set API_PROXY_TARGET to the API's address (e.g. https://civiceye-api.onrender.com) and
+ * NEXT_PUBLIC_API_URL to this site's own address. Unset locally: the API is called directly.
+ */
+const apiProxyTarget = process.env.API_PROXY_TARGET?.replace(/\/+$/, '');
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   cacheComponents: true,
@@ -27,6 +36,11 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
+  },
+  async rewrites() {
+    return apiProxyTarget
+      ? [{ source: '/api/:path*', destination: `${apiProxyTarget}/api/:path*` }]
+      : [];
   },
 };
 

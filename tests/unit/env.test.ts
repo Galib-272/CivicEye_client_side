@@ -9,6 +9,18 @@ describe('parsePublicEnv', () => {
     });
   });
 
+  it('reads an optional separate address for live updates', () => {
+    expect(
+      parsePublicEnv({
+        NEXT_PUBLIC_API_URL: 'https://civiceye.vercel.app',
+        NEXT_PUBLIC_REALTIME_URL: 'https://civiceye-api.onrender.com/',
+      }).NEXT_PUBLIC_REALTIME_URL,
+    ).toBe('https://civiceye-api.onrender.com');
+    expect(() =>
+      parsePublicEnv({ NEXT_PUBLIC_API_URL: 'https://a.test', NEXT_PUBLIC_REALTIME_URL: 'ws:x' }),
+    ).toThrow(/NEXT_PUBLIC_REALTIME_URL/);
+  });
+
   it('parses the system status flag', () => {
     expect(
       parsePublicEnv({
