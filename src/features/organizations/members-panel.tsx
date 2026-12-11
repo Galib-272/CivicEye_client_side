@@ -132,7 +132,7 @@ export function MembersPanel({
             {sentTo && invite.isSuccess && (
               <FormAlert tone="success">{t('inviteSent', { email: sentTo })}</FormAlert>
             )}
-            <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto]">
               <TextField
                 label={t('inviteEmail')}
                 type="email"

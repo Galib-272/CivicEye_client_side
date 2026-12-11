@@ -195,7 +195,7 @@ function MobileMenu({
               </div>
             </nav>
           ) : (
-            <div className="grid gap-2">
+            <div className="grid grid-cols-1 gap-2">
               <Link href="/sign-in" className="btn btn-secondary" onClick={onClose}>
                 {t('signIn')}
               </Link>

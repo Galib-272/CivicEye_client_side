@@ -58,7 +58,7 @@ export default async function HowItWorksPage({ params }: PageProps<'/[locale]/ho
   return (
     <div className="space-y-12">
       <ContentHeader title={t('title')} intro={t('intro')} />
-      <div className="grid gap-10 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
         <section aria-labelledby="citizen-heading">
           <h2 id="citizen-heading" className="mb-5 text-2xl font-extrabold">
             {t('citizenHeading')}

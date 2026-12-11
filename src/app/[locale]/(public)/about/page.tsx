@@ -41,7 +41,7 @@ export default async function AboutPage({ params }: PageProps<'/[locale]/about'>
         <h2 id="who-heading" className="mb-6 text-center text-2xl font-extrabold">
           {t('whoHeading')}
         </h2>
-        <ul className="grid gap-4 md:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {people.map((person, index) => (
             <li key={person.title} className="card lift p-6 text-center">
               <span
@@ -61,7 +61,7 @@ export default async function AboutPage({ params }: PageProps<'/[locale]/about'>
         <h2 id="principles-heading" className="mb-6 text-center text-2xl font-extrabold">
           {t('principlesHeading')}
         </h2>
-        <ul className="grid gap-3">
+        <ul className="grid grid-cols-1 gap-3">
           {principles.map((item) => (
             <li key={item.text} className="card flex items-start gap-3 p-4">
               <Icon name={item.icon} className="text-sea-ink mt-0.5 h-5 w-5 shrink-0" />

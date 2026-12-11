@@ -67,7 +67,7 @@ function CreateCategoryForm() {
           error={errors.slug?.message}
           {...form.register('slug')}
         />
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <TextField
             label={t('nameEn')}
             error={errors.nameEn?.message}
@@ -80,7 +80,7 @@ function CreateCategoryForm() {
             {...form.register('nameBn')}
           />
         </div>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <SelectField
             label={t('parent')}
             options={[

@@ -36,6 +36,6 @@ describe('translation dictionaries', () => {
   });
 
   it('contain Bengali script in the Bangla dictionary', () => {
-    expect(bangla['Home.heading']).toMatch(/[ঀ-৿]/);
+    expect(bangla['Home.headingLead']).toMatch(/[ঀ-৿]/);
   });
 });

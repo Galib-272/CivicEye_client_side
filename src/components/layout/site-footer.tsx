@@ -37,7 +37,7 @@ export function SiteFooter() {
   return (
     <footer className="bg-surface mt-16">
       <div className="brand-stripe" />
-      <div className="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+      <div className="container-page grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
         <div className="space-y-3">
           <Logo />
           <p className="text-muted max-w-xs text-sm leading-relaxed">{t('mission')}</p>

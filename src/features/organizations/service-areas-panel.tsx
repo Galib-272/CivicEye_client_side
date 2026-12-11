@@ -54,7 +54,7 @@ export function ServiceAreasPanel({
       ) : areas.data.length === 0 ? (
         <p className="text-muted">{t('noAreas')}</p>
       ) : (
-        <ul className="grid gap-4 sm:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {areas.data.map((area) => (
             <li key={area.id} className="border-border bg-surface space-y-2 rounded-xl border p-3">
               <AreaPreview

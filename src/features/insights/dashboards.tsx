@@ -214,7 +214,7 @@ function OrganizationDashboard({ organizationId }: { organizationId: string }) {
             { label: t('resolvedInRange'), value: data.volume.resolved },
           ]}
         />
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <DurationCard title={t('reviewTime')} duration={data.times.review} />
           <DurationCard title={t('resolutionTime')} duration={data.times.resolution} />
           <DurationCard title={t('assignmentTime')} duration={data.times.assignment} />

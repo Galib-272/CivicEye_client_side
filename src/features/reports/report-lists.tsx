@@ -184,7 +184,7 @@ export function PublicReportsPage() {
     <div className="space-y-6">
       <h1 className="page-title">{t('title')}</h1>
       <p className="text-muted">{t('intro')}</p>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <SelectField
           label={t('allCategories')}
           hideLabel
@@ -305,7 +305,7 @@ function TriageRow({
       {item.note && <p className="text-sm">{tTriageExtra('note', { note: item.note })}</p>}
       {item.locationDescription && <p className="text-muted text-sm">{item.locationDescription}</p>}
       {route.isError && <FormAlert tone="error">{errorMessage(route.error, tErrors)}</FormAlert>}
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <SelectField
           label={t('organization')}
           value={organizationId}

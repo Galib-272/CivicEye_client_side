@@ -50,7 +50,7 @@ export default function HomePage({ params }: PageProps<'/[locale]'>) {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(600px_320px_at_88%_0%,color-mix(in_srgb,var(--mustard)_22%,transparent),transparent_70%),radial-gradient(520px_300px_at_0%_100%,color-mix(in_srgb,var(--sea)_16%,transparent),transparent_70%)]"
         />
-        <div className="container-page relative grid items-center gap-10 pt-10 pb-24 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:pb-28">
+        <div className="container-page relative grid grid-cols-1 items-center gap-10 pt-10 pb-24 sm:pt-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-12 lg:pb-28">
           <div>
             <span className="eyebrow animate-fade-up">
               <span className="bg-sea animate-pulse-ring h-2 w-2 rounded-full" />
@@ -145,7 +145,7 @@ export default function HomePage({ params }: PageProps<'/[locale]'>) {
             aria-hidden="true"
             className="border-border absolute inset-x-[12%] top-9 hidden border-t-2 border-dashed lg:block"
           />
-          <ol className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="relative grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, index) => (
               <li key={step.title} className="relative text-center">
                 <div
@@ -175,7 +175,7 @@ export default function HomePage({ params }: PageProps<'/[locale]'>) {
             {t('categoriesHeading')}
           </h2>
         </div>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {categories.map((category, index) => (
             <li
               key={category.title}
@@ -213,7 +213,7 @@ export default function HomePage({ params }: PageProps<'/[locale]'>) {
 
       {/* Map and latest reports */}
       <section
-        className="container-page grid gap-6 pt-20 sm:pt-24 lg:grid-cols-[1.25fr_1fr]"
+        className="container-page grid grid-cols-1 gap-6 pt-20 sm:pt-24 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]"
         aria-labelledby="map-heading"
       >
         <div className="card flex flex-col overflow-hidden">
@@ -259,7 +259,7 @@ export default function HomePage({ params }: PageProps<'/[locale]'>) {
 
       {/* For organizations */}
       <section className="container-page pt-20 sm:pt-24" aria-labelledby="org-heading">
-        <div className="bg-brand-bg relative grid gap-10 overflow-hidden rounded-[2rem] p-7 text-white sm:p-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+        <div className="bg-brand-bg relative grid grid-cols-1 gap-10 overflow-hidden rounded-[2rem] p-7 text-white sm:p-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-center">
           <div
             aria-hidden="true"
             className="bg-mustard/15 absolute -end-24 -top-32 h-96 w-96 rounded-full"
@@ -277,7 +277,7 @@ export default function HomePage({ params }: PageProps<'/[locale]'>) {
               {t('orgCta')}
             </Link>
           </div>
-          <ul className="relative grid gap-3">
+          <ul className="relative grid grid-cols-1 gap-3">
             {orgPoints.map((point) => (
               <li
                 key={point.text}
@@ -300,7 +300,7 @@ export default function HomePage({ params }: PageProps<'/[locale]'>) {
             {t('faqHeading')}
           </h2>
         </div>
-        <div className="mx-auto grid max-w-3xl gap-3">
+        <div className="mx-auto grid max-w-3xl grid-cols-1 gap-3">
           {faqs.map((n) => (
             <details key={n} className="card group px-5" open={n === 1}>
               <summary className="flex min-h-14 items-center justify-between gap-4 py-4 font-semibold [&::-webkit-details-marker]:hidden">

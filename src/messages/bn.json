@@ -12,7 +12,6 @@
   },
   "Home": {
     "eyebrow": "এখন ঢাকায় চালু",
-    "heading": "শহরে কোনো সমস্যা দেখছেন? জানান, আর সমাধান না হওয়া পর্যন্ত অনুসরণ করুন।",
     "headingLead": "শহরে কোনো সমস্যা দেখছেন?",
     "headingHighlight": "জানান,",
     "headingTail": "আর সমাধান না হওয়া পর্যন্ত অনুসরণ করুন।",
@@ -171,7 +170,6 @@
     "nameTooLong": "সর্বোচ্চ ১০০টি অক্ষর ব্যবহার করুন।",
     "passwordsDontMatch": "পাসওয়ার্ড দুটি মেলেনি।",
     "codeFormat": "৬ সংখ্যার কোডটি লিখুন।",
-    "errorSummary": "চিহ্নিত ঘরগুলো সংশোধন করুন।",
     "invalidUrl": "সম্পূর্ণ https:// ঠিকানা লিখুন।",
     "previous": "আগের",
     "next": "পরের"
@@ -334,7 +332,6 @@
     "save": "সংরক্ষণ করুন",
     "saved": "সংরক্ষণ হয়েছে।",
     "cancel": "বাতিল",
-    "notSet": "নির্ধারিত নয়",
     "membersHeading": "সদস্য",
     "noMembers": "এখনো কোনো সদস্য নেই।",
     "inviteHeading": "কাউকে আমন্ত্রণ জানান",
@@ -594,8 +591,7 @@
     "organization": "প্রতিষ্ঠান",
     "chooseOrganization": "একটি প্রতিষ্ঠান বেছে নিন",
     "reason": "কারণ",
-    "assign": "নির্ধারণ করুন",
-    "assigned": "রিপোর্ট {publicId} নির্ধারণ করা হয়েছে।"
+    "assign": "নির্ধারণ করুন"
   },
   "RejectionReason": {
     "NOT_A_CIVIC_ISSUE": "নাগরিক সমস্যা নয়",
@@ -718,7 +714,6 @@
       "DONE": "শেষ"
     },
     "groupsLabel": "কাজের ভাগ",
-    "groupLabel": "{group} ({count})",
     "empty": "এখানে কোনো কাজ নেই।",
     "availability": "প্রাপ্যতা",
     "availableAt": "{organization}-এ নতুন কাজের জন্য প্রস্তুত",

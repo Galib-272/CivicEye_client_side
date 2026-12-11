@@ -12,7 +12,6 @@
   },
   "Home": {
     "eyebrow": "Now live in Dhaka",
-    "heading": "See a problem in your city? Report it. Track it until it’s fixed.",
     "headingLead": "See a problem in your city?",
     "headingHighlight": "Report it.",
     "headingTail": "Track it until it’s fixed.",
@@ -171,7 +170,6 @@
     "nameTooLong": "Use at most 100 characters.",
     "passwordsDontMatch": "The passwords do not match.",
     "codeFormat": "Enter the 6-digit code.",
-    "errorSummary": "Please correct the highlighted fields.",
     "invalidUrl": "Enter a full https:// address.",
     "previous": "Previous",
     "next": "Next"
@@ -334,7 +332,6 @@
     "save": "Save",
     "saved": "Saved.",
     "cancel": "Cancel",
-    "notSet": "Not set",
     "membersHeading": "Members",
     "noMembers": "No members yet.",
     "inviteHeading": "Invite someone",
@@ -594,8 +591,7 @@
     "organization": "Organization",
     "chooseOrganization": "Choose an organization",
     "reason": "Reason",
-    "assign": "Assign",
-    "assigned": "Report {publicId} assigned."
+    "assign": "Assign"
   },
   "RejectionReason": {
     "NOT_A_CIVIC_ISSUE": "Not a civic issue",
@@ -718,7 +714,6 @@
       "DONE": "Done"
     },
     "groupsLabel": "Task groups",
-    "groupLabel": "{group} ({count})",
     "empty": "No tasks here.",
     "availability": "Availability",
     "availableAt": "Available for new tasks at {organization}",

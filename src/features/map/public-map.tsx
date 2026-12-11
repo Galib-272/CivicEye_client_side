@@ -311,7 +311,7 @@ export function PublicMapPage() {
         </Link>
       </div>
       <p className="text-muted">{t('intro')}</p>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <SelectField
           label={t('category')}
           value={filters.categoryId ?? ''}

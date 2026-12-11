@@ -116,7 +116,7 @@ export function LocationPicker({
       )}
       <details className="text-sm">
         <summary className="cursor-pointer">{t('coordinatesHint')}</summary>
-        <div className="mt-2 grid gap-3 sm:grid-cols-2">
+        <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <TextField
             label={t('latitude')}
             inputMode="decimal"
