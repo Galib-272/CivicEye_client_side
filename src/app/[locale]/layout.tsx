@@ -27,7 +27,8 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'Metadata' });
   return {
-    title: { default: t('title'), template: `%s · ${t('title')}` },
+    title: { default: t('homeTitle'), template: `%s · ${t('title')}` },
+    applicationName: t('title'),
     description: t('description'),
   };
 }

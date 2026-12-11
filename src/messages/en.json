@@ -1,7 +1,8 @@
 {
   "Metadata": {
     "title": "CivicEye",
-    "description": "Report, track and resolve civic infrastructure issues."
+    "description": "Report, track and resolve civic infrastructure issues.",
+    "homeTitle": "CivicEye — Report & Track Civic Problems"
   },
   "Layout": {
     "skipToContent": "Skip to main content",
