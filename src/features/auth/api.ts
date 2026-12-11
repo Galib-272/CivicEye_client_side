@@ -158,6 +158,23 @@ export function useMfaStatus() {
   });
 }
 
+export type SignInMethods = Data<'SignInMethodsController_methods_v1'>;
+
+export function useSignInMethods() {
+  return useQuery({
+    queryKey: ['auth', 'sign-in-methods'],
+    queryFn: () => callApi(() => apiClient().GET('/api/v1/users/me/sign-in-methods')),
+  });
+}
+
+export function useUnlinkGoogle() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () => callApi(() => apiClient().DELETE('/api/v1/users/me/sign-in-methods/google')),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['auth', 'sign-in-methods'] }),
+  });
+}
+
 export function useSessions() {
   return useQuery({
     queryKey: ['auth', 'sessions'],

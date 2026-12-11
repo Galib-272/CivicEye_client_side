@@ -11,7 +11,10 @@ import { TextField } from '@/components/ui/text-field';
 import { Link } from '@/i18n/navigation';
 import {
   useChangePassword,
+  useForgotPassword,
   useMfaStatus,
+  useSignInMethods,
+  useUnlinkGoogle,
   useResendVerification,
   useRevokeSession,
   useSessions,
@@ -111,7 +114,7 @@ function ProfileSection({ auth }: { auth: AuthState }) {
   );
 }
 
-function PasswordSection() {
+function ChangePasswordSection() {
   const t = useTranslations('Account');
   const tCommon = useTranslations('Common');
   const tErrors = useTranslations('Errors');
@@ -175,6 +178,83 @@ function PasswordSection() {
           {change.isPending ? tCommon('saving') : t('changePassword')}
         </Button>
       </form>
+    </Section>
+  );
+}
+
+/** Accounts created with Google have no password: the first one is set through an email link. */
+function SetPasswordSection({ email }: { email: string }) {
+  const t = useTranslations('Account');
+  const tErrors = useTranslations('Errors');
+  const send = useForgotPassword();
+  return (
+    <Section title={t('passwordHeading')}>
+      <p>{t('noPassword')}</p>
+      {send.isSuccess ? (
+        <FormAlert tone="success">{t('setPasswordSent', { email })}</FormAlert>
+      ) : (
+        <>
+          {send.isError && <FormAlert tone="error">{errorMessage(send.error, tErrors)}</FormAlert>}
+          <Button
+            type="button"
+            variant="secondary"
+            busy={send.isPending}
+            onClick={() => send.mutate(email)}
+          >
+            {t('setPassword')}
+          </Button>
+        </>
+      )}
+    </Section>
+  );
+}
+
+function PasswordSection({ auth }: { auth: AuthState }) {
+  const methods = useSignInMethods();
+  if (methods.data && !methods.data.password) {
+    return <SetPasswordSection email={auth.user.email} />;
+  }
+  return <ChangePasswordSection />;
+}
+
+function SignInMethodsSection() {
+  const t = useTranslations('Account');
+  const tCommon = useTranslations('Common');
+  const tErrors = useTranslations('Errors');
+  const methods = useSignInMethods();
+  const unlink = useUnlinkGoogle();
+  const data = methods.data;
+  // Nothing to show when Google is off and was never connected.
+  if (data && !data.google && !data.googleAvailable) return null;
+
+  return (
+    <Section title={t('methodsHeading')}>
+      {unlink.isError && <FormAlert tone="error">{errorMessage(unlink.error, tErrors)}</FormAlert>}
+      {unlink.isSuccess && <FormAlert tone="success">{t('googleDisconnected')}</FormAlert>}
+      {!data ? (
+        <p aria-live="polite">{tCommon('loading')}</p>
+      ) : data.google ? (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="font-medium">{t('googleConnected')}</p>
+            <p className="text-muted text-sm break-all">{data.google.email}</p>
+          </div>
+          {data.password ? (
+            <Button
+              type="button"
+              variant="secondary"
+              busy={unlink.isPending}
+              onClick={() => unlink.mutate()}
+            >
+              {t('googleDisconnect')}
+            </Button>
+          ) : (
+            <p className="text-muted text-sm">{t('googleNeedsPassword')}</p>
+          )}
+        </div>
+      ) : (
+        <p className="text-muted">{t('googleNotConnected')}</p>
+      )}
     </Section>
   );
 }
@@ -294,7 +374,8 @@ export function AccountSettings({ auth }: { auth: AuthState }) {
     <div className="space-y-6">
       <ProfileSection auth={auth} />
       <MyOrganizations />
-      <PasswordSection />
+      <SignInMethodsSection />
+      <PasswordSection auth={auth} />
       <EmailPreferences />
       <TwoFactorSection />
       <SessionsSection />

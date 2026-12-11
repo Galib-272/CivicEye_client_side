@@ -10,6 +10,7 @@ import { TextField } from '@/components/ui/text-field';
 import { Link } from '@/i18n/navigation';
 import { useRegister } from './api';
 import { applyFieldErrors, errorMessage } from './server-errors';
+import { GoogleSignIn } from './google-sign-in';
 
 export function RegisterForm() {
   const t = useTranslations('Register');
@@ -64,56 +65,59 @@ export function RegisterForm() {
 
   const fieldErrorShown = Object.keys(errors).length > 0;
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-4">
-      {register.isError && !fieldErrorShown && (
-        <FormAlert tone="error">{errorMessage(register.error, tErrors)}</FormAlert>
-      )}
-      <TextField
-        label={t('name')}
-        autoComplete="name"
-        error={errors.name?.message}
-        {...form.register('name')}
-      />
-      <TextField
-        label={t('email')}
-        type="email"
-        autoComplete="email"
-        error={errors.email?.message}
-        {...form.register('email')}
-      />
-      <TextField
-        label={t('password')}
-        type="password"
-        autoComplete="new-password"
-        hint={t('passwordHint')}
-        error={errors.password?.message}
-        {...form.register('password')}
-      />
-      <TextField
-        label={t('confirmPassword')}
-        type="password"
-        autoComplete="new-password"
-        error={errors.confirmPassword?.message}
-        {...form.register('confirmPassword')}
-      />
-      <fieldset className="space-y-2">
-        <legend className="font-medium">{t('language')}</legend>
-        {(['en', 'bn'] as const).map((option) => (
-          <label key={option} className="flex items-center gap-2">
-            <input type="radio" value={option} {...form.register('preferredLocale')} />
-            <span>{tLanguages(option)}</span>
-          </label>
-        ))}
-      </fieldset>
-      <Button busy={register.isPending} className="w-full">
-        {register.isPending ? tCommon('loading') : t('submit')}
-      </Button>
-      <p className="text-muted text-sm">
-        {t('haveAccount')}{' '}
-        <Link href="/sign-in" className="text-accent underline underline-offset-4">
-          {tCommon('backToSignIn')}
-        </Link>
-      </p>
-    </form>
+    <div className="space-y-4">
+      <GoogleSignIn />
+      <form onSubmit={onSubmit} noValidate className="space-y-4">
+        {register.isError && !fieldErrorShown && (
+          <FormAlert tone="error">{errorMessage(register.error, tErrors)}</FormAlert>
+        )}
+        <TextField
+          label={t('name')}
+          autoComplete="name"
+          error={errors.name?.message}
+          {...form.register('name')}
+        />
+        <TextField
+          label={t('email')}
+          type="email"
+          autoComplete="email"
+          error={errors.email?.message}
+          {...form.register('email')}
+        />
+        <TextField
+          label={t('password')}
+          type="password"
+          autoComplete="new-password"
+          hint={t('passwordHint')}
+          error={errors.password?.message}
+          {...form.register('password')}
+        />
+        <TextField
+          label={t('confirmPassword')}
+          type="password"
+          autoComplete="new-password"
+          error={errors.confirmPassword?.message}
+          {...form.register('confirmPassword')}
+        />
+        <fieldset className="space-y-2">
+          <legend className="font-medium">{t('language')}</legend>
+          {(['en', 'bn'] as const).map((option) => (
+            <label key={option} className="flex items-center gap-2">
+              <input type="radio" value={option} {...form.register('preferredLocale')} />
+              <span>{tLanguages(option)}</span>
+            </label>
+          ))}
+        </fieldset>
+        <Button busy={register.isPending} className="w-full">
+          {register.isPending ? tCommon('loading') : t('submit')}
+        </Button>
+        <p className="text-muted text-sm">
+          {t('haveAccount')}{' '}
+          <Link href="/sign-in" className="text-accent underline underline-offset-4">
+            {tCommon('backToSignIn')}
+          </Link>
+        </p>
+      </form>
+    </div>
   );
 }

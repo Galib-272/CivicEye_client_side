@@ -50,6 +50,7 @@ Potholes, broken streetlights, blocked drains, piles of rubbish. Take a photo, d
 - **Duplicate hint:** see similar reports nearby before you submit
 - **Follow your reports:** a timeline of every status, information requests you can answer, and an "Is it fixed?" button at the end
 - **Live notifications:** the bell updates the moment something changes, with no refresh
+- **Continue with Google:** sign up or sign in with one click. It works for every account, including organization staff and Super Admins, and two-factor codes are still asked for
 - **Secure account:** email verification, password reset, two-factor codes, and a list of signed-in devices you can sign out
 
 ### 🏛️ For city organizations
@@ -90,14 +91,14 @@ Every page is checked at 360 px wide, with no sideways scrolling. All 1,145 piec
 
 ## 💡 What makes it solid
 
-|                         |                                                                                                                                                                           |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ♿ **Accessible**       | Aims for WCAG 2.2 AA. Automated axe checks run on pages in both languages, plus a skip link, keyboard focus styles, and a list view of the map for screen readers         |
-| 🔒 **Private**          | Public pages never show the reporter, locations are rounded to about 100 m, and only the reporter and the organization see the photos                                     |
-| 🍪 **Secure sessions**  | The session cookie is `HttpOnly`, so page scripts can't read it. A CSRF token is kept in memory only, and email links keep their token out of the address bar and history |
-| 🔗 **Typed end to end** | The API client is generated from the server's OpenAPI file. If the server changes and the website isn't updated, CI fails                                                 |
-| 🌗 **Light and dark**   | Follows a saved choice with no flash on load, in a warm "retro" palette of teal, coral, mustard and sea green                                                             |
-| 🗺️ **Free maps**        | MapLibre GL with OpenFreeMap tiles (OpenStreetMap data, no API key). Without WebGL, location still works by device or typed coordinates                                   |
+|                         |                                                                                                                                                                                                                                                     |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ♿ **Accessible**       | Aims for WCAG 2.2 AA. Automated axe checks run on pages in both languages, plus a skip link, keyboard focus styles, and a list view of the map for screen readers                                                                                   |
+| 🔒 **Private**          | Public pages never show the reporter, locations are rounded to about 100 m, and only the reporter and the organization see the photos                                                                                                               |
+| 🍪 **Secure sessions**  | The session cookie is `HttpOnly`, so page scripts can't read it. "Continue with Google" is a plain link with no Google script on the page. A CSRF token is kept in memory only, and email links keep their token out of the address bar and history |
+| 🔗 **Typed end to end** | The API client is generated from the server's OpenAPI file. If the server changes and the website isn't updated, CI fails                                                                                                                           |
+| 🌗 **Light and dark**   | Follows a saved choice with no flash on load, in a warm "retro" palette of teal, coral, mustard and sea green                                                                                                                                       |
+| 🗺️ **Free maps**        | MapLibre GL with OpenFreeMap tiles (OpenStreetMap data, no API key). Without WebGL, location still works by device or typed coordinates                                                                                                             |
 
 ## 🏗️ Tech stack
 
@@ -165,7 +166,7 @@ Open http://localhost:3000. It sends you to `/en` or `/bn`. The page http://loca
 
 |     🧪 Unit tests     |     🎭 End-to-end tests     |         🌐 Pages         |  🗣️ Languages  |
 | :-------------------: | :-------------------------: | :----------------------: | :------------: |
-|        **35**         |           **166**           |          **42**          |     **2**      |
+|        **35**         |           **178**           |          **42**          |     **2**      |
 | translations, helpers | desktop and phone, with axe | public, workspace, admin | English, বাংলা |
 
 The end-to-end tests run against a production build with a fake API, so they need no server. Every push runs [GitHub Actions](.github/workflows/ci.yml): formatting, lint, the API types check, type checks, unit tests, end-to-end and accessibility tests on desktop and phone, and a dependency audit.
