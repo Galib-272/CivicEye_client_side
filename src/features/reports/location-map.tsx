@@ -139,7 +139,7 @@ export function LocationMap({
 
   if (unavailable) {
     return (
-      <p role="status" className={`border-border bg-surface rounded-md border p-4 text-sm`}>
+      <p role="status" className={`border-border bg-surface rounded-xl border p-4 text-sm`}>
         {unavailableText}
       </p>
     );
@@ -149,7 +149,7 @@ export function LocationMap({
       ref={container}
       role="region"
       aria-label={label}
-      className={`border-border bg-surface overflow-hidden rounded-md border ${className ?? 'h-72'}`}
+      className={`border-border bg-surface overflow-hidden rounded-xl border ${className ?? 'h-72'}`}
     />
   );
 }

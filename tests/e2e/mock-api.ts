@@ -1,4 +1,4 @@
-import type { Page, Route } from '@playwright/test';
+import { expect, type Page, type Route } from '@playwright/test';
 
 /*
  * The client repository has no backend in CI, so browser tests answer API calls in the
@@ -65,3 +65,19 @@ export function alertWithText(page: Page, text: string) {
 export const signedOut: Record<string, Handler> = {
   'GET /auth/me': () => fail(401, 'UNAUTHENTICATED'),
 };
+
+/**
+ * Opens the site navigation the way a visitor would on this screen size: the slide-in menu on
+ * phones and tablets, the account menu on desktops. Returns the opened panel.
+ */
+export async function openNavigation(page: Page) {
+  const menuButton = page.getByRole('button', { name: 'Open menu' });
+  const accountButton = page.getByRole('button', { name: 'Account menu' });
+  await expect(menuButton.or(accountButton).first()).toBeVisible();
+  if (await menuButton.isVisible()) {
+    await menuButton.click();
+    return page.getByRole('dialog', { name: 'Menu' });
+  }
+  await accountButton.click();
+  return page.getByRole('navigation', { name: 'Account' });
+}

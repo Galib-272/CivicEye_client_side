@@ -32,7 +32,7 @@ function Detail({ organizationId }: { organizationId: string }) {
       >
         ← {t('back')}
       </Link>
-      <h1 className="text-2xl font-bold">{data.name}</h1>
+      <h1 className="page-title">{data.name}</h1>
       <VerificationPanel organization={data} />
       <ProfileForm scope="admin" organization={data} />
       <MembersPanel scope="admin" organizationId={data.id} canManage />

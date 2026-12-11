@@ -199,7 +199,7 @@ export function AdminOrganizationsPage() {
       {() => (
         <div className="space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h1 className="text-2xl font-bold">{t('title')}</h1>
+            <h1 className="page-title">{t('title')}</h1>
             <div className="flex flex-wrap gap-4">
               <Link href="/admin/analytics" className="text-accent underline underline-offset-4">
                 {t('analyticsNav')}

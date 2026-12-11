@@ -11,7 +11,7 @@ export function PermissionDenied() {
   const t = useTranslations('Denied');
   return (
     <div className="max-w-xl space-y-4">
-      <h1 className="text-2xl font-bold">{t('title')}</h1>
+      <h1 className="page-title">{t('title')}</h1>
       <p className="text-muted">{t('body')}</p>
       <Link href="/" className="text-accent underline underline-offset-4">
         {t('home')}

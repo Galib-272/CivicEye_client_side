@@ -46,7 +46,7 @@ export function AreaPreview({
       viewBox={`0 0 ${size} ${size}`}
       width={size}
       height={size}
-      className="border-border bg-surface rounded-md border"
+      className="border-border bg-surface rounded-xl border"
     >
       <path
         d={path}

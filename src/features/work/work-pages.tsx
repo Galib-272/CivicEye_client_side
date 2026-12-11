@@ -87,7 +87,7 @@ function WorkDashboard() {
   return (
     <div className="space-y-6">
       <div className="space-y-2">
-        <h1 className="text-2xl font-bold">{t('title')}</h1>
+        <h1 className="page-title">{t('title')}</h1>
         <p className="text-muted">{t('intro')}</p>
       </div>
       <Availability />
@@ -102,8 +102,8 @@ function WorkDashboard() {
                   setGroup(value);
                   setPage(1);
                 }}
-                className={`focus-ring rounded-md border px-3 py-2 text-sm font-medium ${
-                  group === value ? 'bg-accent text-background border-accent' : 'border-border'
+                className={`focus-ring rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
+                  group === value ? 'bg-brand-bg border-transparent text-white' : 'border-border'
                 }`}
               >
                 {t(`groups.${value}`)}
@@ -121,7 +121,7 @@ function WorkDashboard() {
       ) : (
         <ul className="space-y-3">
           {tasks.data.items.map((item) => (
-            <li key={item.id} className="border-border space-y-1 rounded-md border p-4">
+            <li key={item.id} className="border-border bg-surface space-y-1 rounded-xl border p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <Link
                   href={`/work/${item.id}`}
@@ -189,7 +189,7 @@ function ActionForm({
   onSubmit: () => void;
 }) {
   return (
-    <details className="border-border rounded-md border p-3">
+    <details className="border-border bg-surface rounded-xl border p-3">
       <summary className="cursor-pointer font-medium">{summary}</summary>
       <form
         className="mt-3 space-y-3"
@@ -242,7 +242,7 @@ function TaskDetail({ assignmentId }: { assignmentId: string }) {
           {t('backToTasks')}
         </Link>
         <p className="text-muted font-mono text-sm">{report.publicId}</p>
-        <h1 className="text-2xl font-bold">{report.title}</h1>
+        <h1 className="page-title">{report.title}</h1>
         <div className="flex flex-wrap items-center gap-2">
           <Badge tone={assignment.state === 'PENDING' ? 'warn' : 'neutral'}>
             {t(`states.${assignment.state}`)}

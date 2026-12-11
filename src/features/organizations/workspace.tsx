@@ -32,7 +32,7 @@ function Workspace({ organizationId }: { organizationId: string }) {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">{organization.name}</h1>
+      <h1 className="page-title">{organization.name}</h1>
       <Section title={t('overviewHeading')}>
         <dl className="grid gap-2 sm:grid-cols-2">
           <div>
@@ -62,10 +62,7 @@ function Workspace({ organizationId }: { organizationId: string }) {
           </p>
         )}
         {(organization.myRole === 'ORG_ADMIN' || organization.myRole === 'ORG_REVIEWER') && (
-          <Link
-            href={`/organizations/${organization.id}/reports`}
-            className="bg-accent text-background focus-ring inline-block rounded-md px-4 py-2 font-medium"
-          >
+          <Link href={`/organizations/${organization.id}/reports`} className="btn btn-primary">
             {tReview('openQueue')}
           </Link>
         )}

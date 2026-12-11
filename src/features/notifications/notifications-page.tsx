@@ -36,7 +36,7 @@ function Notifications() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">{t('title')}</h1>
+        <h1 className="page-title">{t('title')}</h1>
         <Button
           type="button"
           variant="secondary"
@@ -68,7 +68,7 @@ function Notifications() {
           {notifications.data.items.map((item) => (
             <li
               key={item.id}
-              className={`rounded-md border p-3 ${item.read ? 'border-border' : 'border-accent border-s-4'}`}
+              className={`rounded-xl border p-3 ${item.read ? 'border-border' : 'border-accent border-s-4'}`}
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="space-y-1">
@@ -197,7 +197,7 @@ function DeliveryHealth() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">{t('healthTitle')}</h1>
+      <h1 className="page-title">{t('healthTitle')}</h1>
       <p className="text-muted">{t('healthIntro')}</p>
       <p>{t('pending', { count: pendingEvents })}</p>
       {retry.isError && <FormAlert tone="error">{errorMessage(retry.error, tErrors)}</FormAlert>}

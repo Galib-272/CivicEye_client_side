@@ -27,7 +27,7 @@ function Filters({
   actions: string[] | undefined;
 }) {
   const t = useTranslations('Audit');
-  const field = 'border-border bg-background focus-ring rounded-md border px-3 py-2';
+  const field = 'input';
   return (
     <form
       className="flex flex-wrap items-end gap-3"
@@ -116,7 +116,7 @@ function Entries({
   return (
     <div className="space-y-3">
       <p className="text-muted text-sm">{t('count', { count: data.total })}</p>
-      <div className="overflow-x-auto">
+      <div className="focus-ring overflow-x-auto rounded-lg" tabIndex={0}>
         <table className="w-full text-sm">
           <thead>
             <tr className="border-border border-b">
@@ -217,7 +217,7 @@ function AdminAudit() {
         <Link href="/admin/analytics" className="text-accent text-sm underline underline-offset-4">
           {t('backToDashboard')}
         </Link>
-        <h1 className="text-2xl font-bold">{t('title')}</h1>
+        <h1 className="page-title">{t('title')}</h1>
         <p className="text-muted">{t('intro')}</p>
       </div>
       <Filters value={filters} onChange={setFilters} actions={actions.data} />
@@ -251,7 +251,7 @@ function OrganizationAudit({ organizationId }: { organizationId: string }) {
         >
           {t('backToOrganization')}
         </Link>
-        <h1 className="text-2xl font-bold">{t('organizationTitle')}</h1>
+        <h1 className="page-title">{t('organizationTitle')}</h1>
         <p className="text-muted">{t('organizationIntro')}</p>
       </div>
       <Filters value={filters} onChange={setFilters} actions={undefined} />

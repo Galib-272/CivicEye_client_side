@@ -40,7 +40,7 @@ export function TwoFactorSetup({ auth }: { auth: AuthState }) {
       <div className="space-y-4">
         <h2 className="text-xl font-semibold">{t('backupTitle')}</h2>
         <p>{t('backupIntro')}</p>
-        <ul className="border-border bg-surface grid grid-cols-2 gap-2 rounded-md border p-4 font-mono">
+        <ul className="border-border bg-surface grid grid-cols-2 gap-2 rounded-xl border p-4 font-mono">
           {codes.map((backupCode) => (
             <li key={backupCode}>{backupCode}</li>
           ))}
@@ -85,7 +85,7 @@ export function TwoFactorSetup({ auth }: { auth: AuthState }) {
           alt={t('qrAlt')}
           width={220}
           height={220}
-          className="rounded-md bg-white p-2"
+          className="rounded-xl bg-white p-2"
         />
       ) : (
         <p aria-live="polite">{tCommon('loading')}</p>
@@ -93,7 +93,7 @@ export function TwoFactorSetup({ auth }: { auth: AuthState }) {
       {setup.data && (
         <div className="space-y-1">
           <p className="text-muted text-sm">{t('manualEntry')}</p>
-          <code className="bg-surface block rounded-md p-2 font-mono text-sm break-all">
+          <code className="bg-surface block rounded-xl p-2 font-mono text-sm break-all">
             {setup.data.secret}
           </code>
         </div>

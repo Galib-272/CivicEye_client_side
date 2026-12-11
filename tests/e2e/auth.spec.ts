@@ -1,6 +1,15 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { alertWithText, fail, mockApi, ok, signedOut, user, WCAG_TAGS } from './mock-api';
+import {
+  alertWithText,
+  fail,
+  mockApi,
+  ok,
+  signedOut,
+  user,
+  WCAG_TAGS,
+  openNavigation,
+} from './mock-api';
 
 test.describe('authentication pages', () => {
   test('signed-out visitors are sent from the account page to sign-in', async ({ page }) => {
@@ -127,9 +136,8 @@ test.describe('authentication pages', () => {
     await expect(
       page.getByRole('link', { name: 'Set up two-factor authentication' }),
     ).toBeVisible();
-    await expect(
-      page.getByRole('navigation', { name: 'Account' }).getByRole('button', { name: 'Sign out' }),
-    ).toBeVisible();
+    const navigation = await openNavigation(page);
+    await expect(navigation.getByRole('button', { name: 'Sign out' })).toBeVisible();
 
     const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
     expect(results.violations).toEqual([]);

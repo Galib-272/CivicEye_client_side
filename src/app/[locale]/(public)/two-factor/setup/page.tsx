@@ -13,7 +13,7 @@ export default async function Page({ params }: PageProps<'/[locale]/two-factor/s
   const t = await getTranslations({ locale, namespace: 'TwoFactor' });
   return (
     <div className="mx-auto w-full max-w-md space-y-6">
-      <h1 className="text-2xl font-bold">{t('setupTitle')}</h1>
+      <h1 className="page-title">{t('setupTitle')}</h1>
       <TwoFactorSetupGuarded />
     </div>
   );

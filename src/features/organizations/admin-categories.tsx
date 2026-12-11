@@ -218,7 +218,7 @@ export function AdminCategoriesPage() {
           >
             ← {tOrgs('back')}
           </Link>
-          <h1 className="text-2xl font-bold">{t('title')}</h1>
+          <h1 className="page-title">{t('title')}</h1>
           <CreateCategoryForm />
           <CategoryList />
         </div>

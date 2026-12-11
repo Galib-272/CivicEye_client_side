@@ -68,7 +68,7 @@ function DecisionForm({
   children: ReactNode;
 }) {
   return (
-    <details className="border-border rounded-md border p-3">
+    <details className="border-border bg-surface rounded-xl border p-3">
       <summary className="cursor-pointer font-medium">{summary}</summary>
       <form
         className="mt-3 space-y-3"
@@ -472,7 +472,7 @@ function Workspace({ scope, publicId }: { scope: WorkspaceScope; publicId: strin
           </Link>
         )}
         <p className="text-muted font-mono text-sm">{data.publicId}</p>
-        <h1 className="text-2xl font-bold">{data.title}</h1>
+        <h1 className="page-title">{data.title}</h1>
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge status={data.status} />
           <Badge>
@@ -519,7 +519,7 @@ function Workspace({ scope, publicId }: { scope: WorkspaceScope; publicId: strin
                     <img
                       src={photo.thumbnailUrl ?? photo.displayUrl}
                       alt={tReport('photoAlt', { number: index + 1 })}
-                      className="aspect-square w-full rounded-md object-cover"
+                      className="aspect-square w-full rounded-xl object-cover"
                     />
                   </a>
                 </li>

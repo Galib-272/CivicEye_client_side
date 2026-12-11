@@ -59,7 +59,7 @@ export function SystemStatus() {
         type="button"
         onClick={() => void refetch()}
         disabled={isFetching}
-        className="bg-accent text-background focus-ring mt-4 rounded-md px-4 py-2 font-medium disabled:opacity-60"
+        className="btn btn-primary mt-4"
       >
         {isFetching ? t('checking') : t('refresh')}
       </button>

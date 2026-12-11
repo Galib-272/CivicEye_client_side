@@ -22,20 +22,40 @@ import {
   type ReportStatus,
 } from './api';
 import { Link } from '@/i18n/navigation';
+import type { IconName } from '@/components/ui/icons';
 import { LocationMap } from './location-map';
 import { PhotoUploader, type PhotoItem } from './photo-uploader';
 import { PhotoGrid } from '@/features/work/assignment-history';
 import { FlagButton, ModerationNotices } from '@/features/insights/moderation';
 
+const STATUS_STYLE: Record<
+  ReportStatus,
+  { tone: 'neutral' | 'good' | 'warn' | 'info' | 'new' | 'work'; icon: IconName }
+> = {
+  SUBMITTED: { tone: 'new', icon: 'clock' },
+  UNDER_REVIEW: { tone: 'info', icon: 'search' },
+  NEEDS_INFORMATION: { tone: 'warn', icon: 'info' },
+  REOPENED: { tone: 'info', icon: 'search' },
+  ACCEPTED: { tone: 'work', icon: 'tick' },
+  ASSIGNED: { tone: 'work', icon: 'users' },
+  IN_PROGRESS: { tone: 'work', icon: 'tool' },
+  WORK_COMPLETED: { tone: 'work', icon: 'tool' },
+  PENDING_VERIFICATION: { tone: 'work', icon: 'search' },
+  RESOLVED: { tone: 'good', icon: 'check' },
+  CLOSED: { tone: 'good', icon: 'check' },
+  REJECTED: { tone: 'neutral', icon: 'close' },
+  WITHDRAWN: { tone: 'neutral', icon: 'close' },
+  DUPLICATE: { tone: 'neutral', icon: 'layers' },
+};
+
 export function StatusBadge({ status }: { status: ReportStatus }) {
   const t = useTranslations('ReportStatus');
-  const tone =
-    status === 'RESOLVED' || status === 'CLOSED'
-      ? 'good'
-      : status === 'WITHDRAWN' || status === 'REJECTED'
-        ? 'neutral'
-        : 'warn';
-  return <Badge tone={tone}>{t(status)}</Badge>;
+  const style = STATUS_STYLE[status] ?? { tone: 'neutral', icon: 'info' };
+  return (
+    <Badge tone={style.tone} icon={style.icon}>
+      {t(status)}
+    </Badge>
+  );
 }
 
 function EditForm({
@@ -225,7 +245,7 @@ function InformationRequest({ report }: { report: OwnReport }) {
 
   return (
     <Section title={t('informationHeading')}>
-      <div className="border-accent rounded-md border-s-4 ps-3">
+      <div className="border-accent rounded-xl border-s-4 ps-3">
         <p className="text-muted text-sm">
           {t('informationIntro')} ·{' '}
           {format.dateTime(new Date(request.requestedAt), { dateStyle: 'medium' })}
@@ -402,7 +422,7 @@ export function ReportDetail({ publicId }: { publicId: string }) {
     <div className="space-y-6">
       <div className="space-y-2">
         <p className="text-muted font-mono text-sm">{data.publicId}</p>
-        <h1 className="text-2xl font-bold">{data.title}</h1>
+        <h1 className="page-title">{data.title}</h1>
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge status={data.status} />
           {own && (
@@ -464,7 +484,7 @@ export function ReportDetail({ publicId }: { publicId: string }) {
                     <img
                       src={photo.thumbnailUrl ?? photo.displayUrl}
                       alt={t('photoAlt', { number: index + 1 })}
-                      className="aspect-square w-full rounded-md object-cover"
+                      className="aspect-square w-full rounded-xl object-cover"
                     />
                   </a>
                 </li>

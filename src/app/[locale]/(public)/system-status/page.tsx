@@ -24,7 +24,7 @@ export default async function SystemStatusPage({ params }: PageProps<'/[locale]/
 
   return (
     <div className="max-w-2xl space-y-6">
-      <h1 className="text-2xl font-bold">{t('heading')}</h1>
+      <h1 className="page-title">{t('heading')}</h1>
       <p className="text-muted">{t('description')}</p>
       <SystemStatus />
     </div>

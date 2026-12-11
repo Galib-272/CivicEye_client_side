@@ -2,7 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useLocale, useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 import { Button } from '@/components/ui/button';
@@ -113,49 +113,98 @@ function ReportForm() {
           {errorDetail(create.error) && <p className="text-sm">{errorDetail(create.error)}</p>}
         </FormAlert>
       )}
-      <SelectField
-        label={t('category')}
-        options={categoryOptions}
-        error={errors.categoryId?.message}
-        {...form.register('categoryId')}
-      />
-      <TextField
-        label={t('titleLabel')}
-        hint={t('titleHint')}
-        error={errors.title?.message}
-        {...form.register('title')}
-      />
-      <TextAreaField
-        label={t('description')}
-        hint={t('descriptionHint')}
-        rows={5}
-        error={errors.description?.message}
-        {...form.register('description')}
-      />
-      <PhotoUploader photos={photos} onChange={setPhotos} error={photoError} />
-      <LocationPicker value={location} onChange={setLocation} error={locationError} />
-      {checkPoint && <RoutingPreview point={checkPoint} categoryId={categoryId} />}
-      {checkPoint && <NearbyWarning point={checkPoint} categoryId={categoryId} />}
-      <TextField
-        label={t('locationDescription')}
-        hint={t('locationDescriptionHint')}
-        error={errors.locationDescription?.message}
-        {...form.register('locationDescription')}
-      />
-      <fieldset className="space-y-2">
-        <legend className="font-medium">{t('visibility')}</legend>
-        {(['PUBLIC', 'PRIVATE'] as const).map((option) => (
-          <label key={option} className="flex items-start gap-2">
-            <input type="radio" value={option} className="mt-1" {...form.register('visibility')} />
-            <span>{option === 'PUBLIC' ? t('public') : t('private')}</span>
-          </label>
-        ))}
-      </fieldset>
+      <FormStep number={1} title={t('stepWhat')}>
+        <SelectField
+          label={t('category')}
+          options={categoryOptions}
+          error={errors.categoryId?.message}
+          {...form.register('categoryId')}
+        />
+        <TextField
+          label={t('titleLabel')}
+          hint={t('titleHint')}
+          error={errors.title?.message}
+          {...form.register('title')}
+        />
+        <TextAreaField
+          label={t('description')}
+          hint={t('descriptionHint')}
+          rows={5}
+          error={errors.description?.message}
+          {...form.register('description')}
+        />
+      </FormStep>
+      <FormStep number={2} title={t('stepPhotos')}>
+        <PhotoUploader photos={photos} onChange={setPhotos} error={photoError} />
+      </FormStep>
+      <FormStep number={3} title={t('stepWhere')}>
+        <LocationPicker value={location} onChange={setLocation} error={locationError} />
+        {checkPoint && <RoutingPreview point={checkPoint} categoryId={categoryId} />}
+        {checkPoint && <NearbyWarning point={checkPoint} categoryId={categoryId} />}
+        <TextField
+          label={t('locationDescription')}
+          hint={t('locationDescriptionHint')}
+          error={errors.locationDescription?.message}
+          {...form.register('locationDescription')}
+        />
+      </FormStep>
+      <FormStep number={4} title={t('stepPrivacy')}>
+        <fieldset className="space-y-2">
+          <legend className="font-semibold">{t('visibility')}</legend>
+          {(['PUBLIC', 'PRIVATE'] as const).map((option) => (
+            <label
+              key={option}
+              className="border-border has-[:checked]:border-accent has-[:checked]:bg-brand-tint flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition-colors"
+            >
+              <input
+                type="radio"
+                value={option}
+                className="mt-1"
+                {...form.register('visibility')}
+              />
+              <span>{option === 'PUBLIC' ? t('public') : t('private')}</span>
+            </label>
+          ))}
+        </fieldset>
+      </FormStep>
       {photosPending && <p className="text-muted text-sm">{t('waitForPhotos')}</p>}
       <Button busy={create.isPending} disabled={photosPending} className="w-full sm:w-auto">
         {create.isPending ? t('submitting') : t('submit')}
       </Button>
     </form>
+  );
+}
+
+const STEP_COLORS = [
+  'bg-brand-bg text-white',
+  'bg-coral text-white',
+  'bg-mustard text-[#3a2a00]',
+  'bg-sea text-white',
+];
+
+/** One numbered part of the report form. */
+function FormStep({
+  number,
+  title,
+  children,
+}: {
+  number: number;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className="card space-y-5 p-5 sm:p-6" aria-labelledby={`report-step-${number}`}>
+      <h2 id={`report-step-${number}`} className="flex items-center gap-3 text-lg font-bold">
+        <span
+          className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-extrabold ${STEP_COLORS[(number - 1) % 4]}`}
+          aria-hidden="true"
+        >
+          {number}
+        </span>
+        {title}
+      </h2>
+      {children}
+    </section>
   );
 }
 

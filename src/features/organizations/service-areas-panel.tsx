@@ -56,7 +56,7 @@ export function ServiceAreasPanel({
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2">
           {areas.data.map((area) => (
-            <li key={area.id} className="border-border space-y-2 rounded-md border p-3">
+            <li key={area.id} className="border-border bg-surface space-y-2 rounded-xl border p-3">
               <AreaPreview
                 geometry={area.previewGeoJson}
                 label={t('areaPreviewLabel', { name: area.name })}

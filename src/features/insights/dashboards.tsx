@@ -145,7 +145,7 @@ function MyDashboard() {
   const memberships = useWorkMemberships();
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">{t('myTitle')}</h1>
+      <h1 className="page-title">{t('myTitle')}</h1>
       <CitizenSection />
       {(memberships.data?.length ?? 0) > 0 && <WorkerSection />}
     </div>
@@ -175,7 +175,7 @@ function OrganizationDashboard({ organizationId }: { organizationId: string }) {
         >
           {t('backToOrganization')}
         </Link>
-        <h1 className="text-2xl font-bold">{t('organizationTitle')}</h1>
+        <h1 className="page-title">{t('organizationTitle')}</h1>
         <p className="text-muted">{t('definitionsNote')}</p>
       </div>
       {analytics.isError && <Loading error={analytics.error} />}
@@ -244,7 +244,7 @@ function OrganizationDashboard({ organizationId }: { organizationId: string }) {
         {data.workers.length === 0 ? (
           <p className="text-muted">{t('noWorkers')}</p>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="focus-ring overflow-x-auto rounded-lg" tabIndex={0}>
             <table className="w-full text-start text-sm">
               <thead>
                 <tr className="border-border border-b">
@@ -291,8 +291,8 @@ function OrganizationDashboard({ organizationId }: { organizationId: string }) {
           caption={t('trend')}
           weeks={data.trend}
           series={[
-            { key: 'received', label: t('received'), className: 'bg-accent' },
-            { key: 'resolved', label: t('resolvedInRange'), className: 'bg-emerald-600' },
+            { key: 'received', label: t('received'), className: 'bg-coral' },
+            { key: 'resolved', label: t('resolvedInRange'), className: 'bg-sea' },
           ]}
         />
       </Section>
@@ -325,7 +325,7 @@ function PlatformDashboard() {
   return (
     <div className="space-y-6">
       <div className="space-y-2">
-        <h1 className="text-2xl font-bold">{t('platformTitle')}</h1>
+        <h1 className="page-title">{t('platformTitle')}</h1>
         <p className="text-muted">{t('definitionsNote')}</p>
         <div className="flex flex-wrap gap-4 text-sm">
           <Link href="/admin/moderation" className="text-accent underline underline-offset-4">
@@ -409,7 +409,7 @@ function PlatformDashboard() {
         {data.organizationPerformance.length === 0 ? (
           <p className="text-muted">{t('noOrganizations')}</p>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="focus-ring overflow-x-auto rounded-lg" tabIndex={0}>
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-border border-b">
@@ -463,9 +463,9 @@ function PlatformDashboard() {
           caption={t('activity')}
           weeks={data.activity}
           series={[
-            { key: 'submitted', label: t('submitted'), className: 'bg-accent' },
-            { key: 'resolved', label: t('resolvedInRange'), className: 'bg-emerald-600' },
-            { key: 'newUsers', label: t('newUsers'), className: 'bg-amber-500' },
+            { key: 'submitted', label: t('submitted'), className: 'bg-coral' },
+            { key: 'resolved', label: t('resolvedInRange'), className: 'bg-sea' },
+            { key: 'newUsers', label: t('newUsers'), className: 'bg-mustard' },
           ]}
         />
       </Section>

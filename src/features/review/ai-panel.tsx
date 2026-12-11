@@ -33,7 +33,7 @@ function PhotoWithBoxes({
   return (
     <figure className="relative max-w-sm">
       {/* eslint-disable-next-line @next/next/no-img-element -- short-lived signed URL */}
-      <img src={url} alt={alt} className="h-auto w-full rounded-md" />
+      <img src={url} alt={alt} className="h-auto w-full rounded-xl" />
       {detections.map((detection, index) => {
         const [left = 0, top = 0, right = 0, bottom = 0] = detection.box;
         return (
@@ -152,7 +152,10 @@ function PredictionCard({
   const percent = (value: number) => format.number(value, { style: 'percent' });
 
   return (
-    <li className="border-border space-y-3 rounded-md border p-3" data-testid="ai-prediction">
+    <li
+      className="border-border bg-surface space-y-3 rounded-xl border p-3"
+      data-testid="ai-prediction"
+    >
       <h3 className="font-medium">{t('photo', { number })}</h3>
       {prediction.status === 'PENDING' && (
         <p className="text-muted" aria-live="polite">

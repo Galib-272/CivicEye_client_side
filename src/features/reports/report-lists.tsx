@@ -3,6 +3,7 @@
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { Icon } from '@/components/ui/icons';
 import { FormAlert } from '@/components/ui/form-alert';
 import { Badge, Section } from '@/components/ui/section';
 import { SelectField, TextAreaField } from '@/components/ui/select-field';
@@ -23,6 +24,7 @@ import {
   type ReportStatus,
   type TriageItem,
 } from './api';
+import { categoryIcon, tileColor } from './category-icon';
 import { StatusBadge } from './report-detail';
 
 const STATUSES: ReportStatus[] = [
@@ -44,9 +46,11 @@ const STATUSES: ReportStatus[] = [
 
 function ReportCard({
   report,
+  index = 0,
   showPhotos = false,
 }: {
   report: PublicReport;
+  index?: number;
   showPhotos?: boolean;
 }) {
   const t = useTranslations('PublicReports');
@@ -55,29 +59,43 @@ function ReportCard({
   const locale = useLocale();
   const format = useFormatter();
   return (
-    <li className="border-border space-y-1 rounded-md border p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <Link
-          href={`/reports/${report.publicId}`}
-          className="text-accent font-medium underline underline-offset-4"
-        >
-          {report.title}
-        </Link>
-        <span className="flex flex-wrap gap-2">
-          {!showPhotos && report.status === 'NEEDS_INFORMATION' && (
-            <Badge tone="warn">{tExtra('needsAnswer')}</Badge>
-          )}
-          <StatusBadge status={report.status} />
-        </span>
+    <li className="card lift flex gap-4 p-4 sm:p-5">
+      <span
+        className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${tileColor(index)}`}
+      >
+        <Icon name={categoryIcon(report.category.nameEn)} />
+      </span>
+      <div className="min-w-0 flex-1 space-y-1">
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <Link
+            href={`/reports/${report.publicId}`}
+            className="hover:text-accent font-bold break-words"
+          >
+            {report.title}
+          </Link>
+          <span className="flex flex-wrap gap-2">
+            {!showPhotos && report.status === 'NEEDS_INFORMATION' && (
+              <Badge tone="warn" icon="info">
+                {tExtra('needsAnswer')}
+              </Badge>
+            )}
+            <StatusBadge status={report.status} />
+          </span>
+        </div>
+        <p className="text-muted text-sm">
+          {locale === 'bn' ? report.category.nameBn : report.category.nameEn} ·{' '}
+          {tReport('submitted', {
+            date: format.dateTime(new Date(report.submittedAt), { dateStyle: 'medium' }),
+          })}
+          {showPhotos && ` · ${t('photoCount', { count: report.photoCount })}`}
+        </p>
+        {report.locationDescription && (
+          <p className="text-muted flex items-center gap-1.5 text-sm">
+            <Icon name="map" className="h-4 w-4 shrink-0" />
+            {report.locationDescription}
+          </p>
+        )}
       </div>
-      <p className="text-muted text-sm">
-        {locale === 'bn' ? report.category.nameBn : report.category.nameEn} ·{' '}
-        {tReport('submitted', {
-          date: format.dateTime(new Date(report.submittedAt), { dateStyle: 'medium' }),
-        })}
-        {showPhotos && ` · ${t('photoCount', { count: report.photoCount })}`}
-      </p>
-      {report.locationDescription && <p className="text-sm">{report.locationDescription}</p>}
     </li>
   );
 }
@@ -94,11 +112,8 @@ function MyReports() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">{t('title')}</h1>
-        <Link
-          href="/reports/new"
-          className="bg-accent text-background rounded-md px-4 py-2 font-medium"
-        >
+        <h1 className="page-title">{t('title')}</h1>
+        <Link href="/reports/new" className="btn btn-primary">
           {t('newReport')}
         </Link>
       </div>
@@ -111,7 +126,10 @@ function MyReports() {
         <Section title={t('summary', { total: summary.data.total })}>
           <ul className="flex flex-wrap gap-3">
             {Object.entries(summary.data.byStatus).map(([key, count]) => (
-              <li key={key} className="border-border rounded-md border px-3 py-2 text-sm">
+              <li
+                key={key}
+                className="border-border bg-surface rounded-xl border px-3 py-2 text-sm"
+              >
                 {tStatus(key as ReportStatus)}: <strong>{count}</strong>
               </li>
             ))}
@@ -134,8 +152,8 @@ function MyReports() {
         <p className="text-muted">{t('empty')}</p>
       ) : (
         <ul className="space-y-3">
-          {reports.data.map((report) => (
-            <ReportCard key={report.publicId} report={report} />
+          {reports.data.map((report, index) => (
+            <ReportCard key={report.publicId} report={report} index={index} />
           ))}
         </ul>
       )}
@@ -164,7 +182,7 @@ export function PublicReportsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">{t('title')}</h1>
+      <h1 className="page-title">{t('title')}</h1>
       <p className="text-muted">{t('intro')}</p>
       <div className="grid gap-3 sm:grid-cols-2">
         <SelectField
@@ -216,8 +234,8 @@ export function PublicReportsPage() {
         <p className="text-muted">{t('empty')}</p>
       ) : (
         <ul className="space-y-3">
-          {reports.data.items.map((report) => (
-            <ReportCard key={report.publicId} report={report} showPhotos />
+          {reports.data.items.map((report, index) => (
+            <ReportCard key={report.publicId} report={report} index={index} showPhotos />
           ))}
         </ul>
       )}
@@ -265,7 +283,7 @@ function TriageRow({
   const [reason, setReason] = useState('');
 
   return (
-    <li className="border-border space-y-3 rounded-md border p-4">
+    <li className="border-border bg-surface space-y-3 rounded-xl border p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Link
           href={`/admin/reports/${item.publicId}`}
@@ -326,7 +344,7 @@ function Triage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">{t('title')}</h1>
+      <h1 className="page-title">{t('title')}</h1>
       <p className="text-muted">{t('intro')}</p>
       {!triage.data || !organizations.data ? (
         <p aria-live="polite">{tCommon('loading')}</p>

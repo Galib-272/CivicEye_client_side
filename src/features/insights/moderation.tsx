@@ -207,7 +207,7 @@ function Queue() {
         <Link href="/admin/analytics" className="text-accent text-sm underline underline-offset-4">
           {t('backToDashboard')}
         </Link>
-        <h1 className="text-2xl font-bold">{t('queueTitle')}</h1>
+        <h1 className="page-title">{t('queueTitle')}</h1>
         <p className="text-muted">{t('queueIntro')}</p>
       </div>
       <div className="max-w-xs">
@@ -229,7 +229,7 @@ function Queue() {
       ) : (
         <ul className="space-y-3">
           {cases.data.items.map((item) => (
-            <li key={item.id} className="border-border space-y-1 rounded-md border p-3">
+            <li key={item.id} className="border-border bg-surface space-y-1 rounded-xl border p-3">
               <div className="flex flex-wrap items-center gap-2">
                 <Link
                   href={`/admin/moderation/${item.id}`}
@@ -363,7 +363,7 @@ function CaseView({ caseId }: { caseId: string }) {
         <Link href="/admin/moderation" className="text-accent text-sm underline underline-offset-4">
           {t('backToQueue')}
         </Link>
-        <h1 className="text-2xl font-bold">{t('caseTitle', { id: data.report.publicId })}</h1>
+        <h1 className="page-title">{t('caseTitle', { id: data.report.publicId })}</h1>
         <div className="flex flex-wrap gap-2">
           <Badge>{t(`status.${data.status}`)}</Badge>
           {data.escalated && <Badge>{t('escalatedBadge')}</Badge>}

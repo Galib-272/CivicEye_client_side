@@ -144,7 +144,10 @@ export function PhotoUploader({
       {photos.length > 0 && (
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {photos.map((photo, index) => (
-            <li key={photo.key} className="border-border space-y-1 rounded-md border p-2">
+            <li
+              key={photo.key}
+              className="border-border bg-surface space-y-1 rounded-xl border p-2"
+            >
               {/* eslint-disable-next-line @next/next/no-img-element -- local preview from an object URL */}
               <img
                 src={photo.previewUrl}
@@ -173,7 +176,7 @@ export function PhotoUploader({
         <div>
           <label
             htmlFor={inputId}
-            className="border-border focus-within:outline-accent inline-block cursor-pointer rounded-md border px-4 py-2 font-medium focus-within:outline-2"
+            className="border-border bg-surface focus-within:outline-accent inline-block cursor-pointer rounded-xl border px-4 py-2 font-medium focus-within:outline-2"
           >
             {t('addPhotos')}
           </label>

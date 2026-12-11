@@ -13,18 +13,21 @@ export function Button({
   children,
   ...button
 }: ButtonProps) {
-  const styles =
-    variant === 'primary'
-      ? 'bg-accent text-background'
-      : 'border-border border bg-transparent text-foreground';
+  const styles = variant === 'primary' ? 'btn-primary' : 'btn-secondary';
   return (
     <button
       type="submit"
       disabled={disabled || busy}
       aria-busy={busy || undefined}
-      className={`${styles} rounded-md px-4 py-2 font-medium disabled:opacity-60 ${className ?? ''}`}
+      className={`btn ${styles} ${className ?? ''}`}
       {...button}
     >
+      {busy && (
+        <span
+          aria-hidden="true"
+          className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent"
+        />
+      )}
       {children}
     </button>
   );

@@ -48,8 +48,9 @@ export const orgKeys = {
 
 // ─── Reads ─────────────────────────────────────────────────────────────────────
 
-export function useMyOrganizations() {
+export function useMyOrganizations(enabled = true) {
   return useQuery({
+    enabled,
     queryKey: ['organizations', 'mine'],
     queryFn: () => callApi(() => apiClient().GET('/api/v1/users/me/organizations')),
   });

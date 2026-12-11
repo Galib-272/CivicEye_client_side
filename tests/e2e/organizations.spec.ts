@@ -9,6 +9,7 @@ import {
   user,
   WCAG_TAGS,
   type Handler,
+  openNavigation,
 } from './mock-api';
 
 const ORG_ID = '01960000-0000-7000-8000-0000000000b1';
@@ -118,7 +119,10 @@ test.describe('organization pages', () => {
     await mockApi(page, signedInAs('CITIZEN'));
     await page.goto('/en/admin/organizations');
     await expect(page.getByRole('heading', { level: 1, name: 'Access denied' })).toBeVisible();
+    const navigation = await openNavigation(page);
+    await expect(navigation.getByRole('link', { name: 'My reports' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Admin' })).toHaveCount(0);
+    await page.keyboard.press('Escape');
   });
 
   test('Super Admins can create an organization and see it listed', async ({ page }) => {
@@ -139,7 +143,9 @@ test.describe('organization pages', () => {
       },
     });
     await page.goto('/en/admin/organizations');
-    await expect(page.getByRole('link', { name: 'Admin' })).toBeVisible();
+    const navigation = await openNavigation(page);
+    await expect(navigation.getByRole('link', { name: 'Admin' })).toBeVisible();
+    await page.keyboard.press('Escape');
 
     await page.getByLabel('Organization name').fill('Dhaka North City Corporation');
     await page.getByLabel('Official email domain').fill('dncc.gov.bd');

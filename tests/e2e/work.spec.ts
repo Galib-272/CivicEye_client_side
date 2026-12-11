@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { mockApi, ok, user, WCAG_TAGS, type Handler } from './mock-api';
+import { mockApi, ok, user, WCAG_TAGS, type Handler, openNavigation } from './mock-api';
 
 const ORG_ID = '01960000-0000-7000-8000-0000000000b1';
 const ASSIGNMENT_ID = '01960000-0000-7000-8000-0000000000a1';
@@ -129,8 +129,10 @@ test('a worker sees their tasks and can set availability', async ({ page }) => {
   });
   await page.goto('/en/work');
   await expect(page.getByRole('heading', { level: 1, name: 'My tasks' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'My tasks' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Deep pothole near the bus stop' })).toBeVisible();
+  const navigation = await openNavigation(page);
+  await expect(navigation.getByRole('link', { name: 'My tasks' })).toBeVisible();
+  await page.keyboard.press('Escape');
   const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
   expect(results.violations).toEqual([]);
 
@@ -419,7 +421,10 @@ test('the citizen sees the fix and says whether it is fixed', async ({ page }) =
   await page.goto(`/en/reports/${PUBLIC_ID}`);
   await expect(page.getByRole('heading', { name: 'How it was fixed' })).toBeVisible();
   await expect(page.getByText('Filled and compacted the pothole.')).toBeVisible();
+  const navigation = await openNavigation(page);
+  await expect(navigation.getByRole('link', { name: 'My reports' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'My tasks' })).toHaveCount(0);
+  await page.keyboard.press('Escape');
   await page.getByLabel('No, it is not fixed').check();
   await page.getByLabel('Comment (optional)').fill('Water still pools.');
   await page.getByRole('button', { name: 'Send', exact: true }).click();

@@ -10,7 +10,7 @@ export function Stats({ items }: { items: Array<{ label: string; value: number |
   return (
     <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
       {items.map((item) => (
-        <div key={item.label} className="border-border rounded-md border p-3">
+        <div key={item.label} className="border-border bg-surface rounded-xl border p-3">
           <dt className="text-muted text-sm">{item.label}</dt>
           <dd className="text-2xl font-semibold tabular-nums">{item.value}</dd>
         </div>
@@ -40,9 +40,9 @@ export function BarList({
           <span className="truncate text-sm" title={item.label}>
             {item.label}
           </span>
-          <span className="bg-border/40 h-3 rounded-sm" aria-hidden="true">
+          <span className="bg-surface-strong h-3 rounded-full" aria-hidden="true">
             <span
-              className="bg-accent block h-3 rounded-sm"
+              className="bg-sea block h-3 rounded-full"
               style={{ width: `${(item.value / max) * 100}%` }}
             />
           </span>
@@ -134,7 +134,7 @@ export function DurationCard({ title, duration }: { title: string; duration: Dur
       ? '—'
       : t('hours', { value: format.number(value, { maximumFractionDigits: 1 }) });
   return (
-    <div className="border-border space-y-1 rounded-md border p-3">
+    <div className="border-border bg-surface space-y-1 rounded-xl border p-3">
       <p className="text-muted text-sm">{title}</p>
       {duration.count === 0 ? (
         <p className="text-muted">{t('noCases')}</p>
@@ -179,7 +179,7 @@ export function RangePicker({
           value={from}
           max={to}
           onChange={(event) => setFrom(event.target.value)}
-          className="border-border bg-background focus-ring rounded-md border px-3 py-2"
+          className="input"
           required
         />
       </label>
@@ -190,7 +190,7 @@ export function RangePicker({
           value={to}
           min={from}
           onChange={(event) => setTo(event.target.value)}
-          className="border-border bg-background focus-ring rounded-md border px-3 py-2"
+          className="input"
           required
         />
       </label>

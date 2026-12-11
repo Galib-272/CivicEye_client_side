@@ -273,7 +273,7 @@ function ReportsMap({
 
   if (unavailable) {
     return (
-      <p role="status" className="border-border bg-surface rounded-md border p-4 text-sm">
+      <p role="status" className="border-border bg-surface rounded-xl border p-4 text-sm">
         {unavailableText}
       </p>
     );
@@ -283,7 +283,7 @@ function ReportsMap({
       ref={container}
       role="region"
       aria-label={label}
-      className="border-border bg-surface h-[65vh] min-h-80 overflow-hidden rounded-md border"
+      className="border-border bg-surface h-[65vh] min-h-80 overflow-hidden rounded-xl border"
     />
   );
 }
@@ -305,7 +305,7 @@ export function PublicMapPage() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">{t('title')}</h1>
+        <h1 className="page-title">{t('title')}</h1>
         <Link href="/reports" className="text-accent underline underline-offset-4">
           {t('listView')}
         </Link>

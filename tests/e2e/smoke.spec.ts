@@ -5,8 +5,8 @@ const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 test.describe('landing page', () => {
   for (const { locale, heading } of [
-    { locale: 'en', heading: /Report civic problems/ },
-    { locale: 'bn', heading: /নাগরিক সমস্যার কথা জানান/ },
+    { locale: 'en', heading: /See a problem in your city/ },
+    { locale: 'bn', heading: /শহরে কোনো সমস্যা দেখছেন/ },
   ]) {
     test(`renders in ${locale} with the correct document language`, async ({ page }) => {
       await page.goto(`/${locale}`);

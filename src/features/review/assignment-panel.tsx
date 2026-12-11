@@ -32,7 +32,7 @@ function ActionForm({
   children: ReactNode;
 }) {
   return (
-    <details className="border-border rounded-md border p-3">
+    <details className="border-border bg-surface rounded-xl border p-3">
       <summary className="cursor-pointer font-medium">{summary}</summary>
       <form
         className="mt-3 space-y-3"
@@ -154,7 +154,7 @@ export function AssignmentPanel({
       )}
 
       {organizationId && actions.verify && latestSubmission && (
-        <div className="border-accent space-y-3 rounded-md border-2 p-3">
+        <div className="border-accent space-y-3 rounded-xl border-2 p-3">
           <h3 className="font-semibold">{t('verify')}</h3>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1">

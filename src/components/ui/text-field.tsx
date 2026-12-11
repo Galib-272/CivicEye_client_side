@@ -28,8 +28,8 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
   const describedBy = [hint ? hintId : null, error ? errorId : null].filter(Boolean).join(' ');
 
   return (
-    <div className={`space-y-1 ${className ?? ''}`}>
-      <label htmlFor={id} className={hideLabel ? 'sr-only' : 'block font-medium'}>
+    <div className={`space-y-1.5 ${className ?? ''}`}>
+      <label htmlFor={id} className={hideLabel ? 'sr-only' : 'block text-sm font-semibold'}>
         {label}
       </label>
       {hint && (
@@ -44,9 +44,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
           type={isPassword && revealed ? 'text' : type}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy || undefined}
-          className={`border-border bg-background w-full rounded-md border px-3 py-2 ${
-            error ? 'border-red-700 dark:border-red-400' : ''
-          }`}
+          className="input"
           {...input}
         />
         {isPassword && (
@@ -54,7 +52,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
             type="button"
             onClick={() => setRevealed((value) => !value)}
             aria-pressed={revealed}
-            className="border-border text-muted shrink-0 rounded-md border px-3 text-sm"
+            className="btn btn-secondary btn-sm text-muted shrink-0 font-medium"
           >
             {revealed ? t('hidePassword') : t('showPassword')}
           </button>

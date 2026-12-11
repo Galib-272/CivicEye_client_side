@@ -36,7 +36,7 @@ function ReviewQueue({ organizationId }: { organizationId: string }) {
         >
           {t('backToOrganization')}
         </Link>
-        <h1 className="text-2xl font-bold">{t('queueTitle')}</h1>
+        <h1 className="page-title">{t('queueTitle')}</h1>
         <p className="text-muted">{t('queueIntro')}</p>
       </div>
 
@@ -51,8 +51,8 @@ function ReviewQueue({ organizationId }: { organizationId: string }) {
                   setTab(value);
                   setPage(1);
                 }}
-                className={`focus-ring rounded-md border px-3 py-2 text-sm font-medium ${
-                  tab === value ? 'bg-accent text-background border-accent' : 'border-border'
+                className={`focus-ring rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
+                  tab === value ? 'bg-brand-bg border-transparent text-white' : 'border-border'
                 }`}
               >
                 {t('tabLabel', { tab: t(`tabs.${value}`), count: counts.data?.[value] ?? 0 })}
@@ -71,7 +71,10 @@ function ReviewQueue({ organizationId }: { organizationId: string }) {
       ) : (
         <ul className="space-y-3">
           {queue.data.items.map((item) => (
-            <li key={item.publicId} className="border-border space-y-1 rounded-md border p-4">
+            <li
+              key={item.publicId}
+              className="border-border bg-surface space-y-1 rounded-xl border p-4"
+            >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <Link
                   href={`/organizations/${organizationId}/reports/${item.publicId}`}

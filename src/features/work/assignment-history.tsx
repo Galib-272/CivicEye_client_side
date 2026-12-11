@@ -18,7 +18,7 @@ export function PhotoGrid({ photos, alt }: { photos: Photo[]; alt: (index: numbe
               <img
                 src={photo.thumbnailUrl ?? photo.displayUrl}
                 alt={alt(index)}
-                className="aspect-square w-full rounded-md object-cover"
+                className="aspect-square w-full rounded-xl object-cover"
               />
             </a>
           </li>
@@ -62,7 +62,10 @@ export function AssignmentHistory({ assignment }: { assignment: Assignment }) {
         <div className="space-y-3">
           <h3 className="font-semibold">{t('submissions')}</h3>
           {assignment.submissions.map((submission) => (
-            <div key={submission.id} className="border-border space-y-2 rounded-md border p-3">
+            <div
+              key={submission.id}
+              className="border-border bg-surface space-y-2 rounded-xl border p-3"
+            >
               <p className="text-muted text-sm">
                 {t('submittedOn', { date: date(submission.createdAt) })}
               </p>

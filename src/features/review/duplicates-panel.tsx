@@ -44,7 +44,7 @@ function RelatedRow({
   const format = useFormatter();
   const [reason, setReason] = useState('');
   return (
-    <li className="border-border space-y-2 rounded-md border p-3">
+    <li className="border-border bg-surface space-y-2 rounded-xl border p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Link
           href={`/organizations/${organizationId}/reports/${related.publicId}`}

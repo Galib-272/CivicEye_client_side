@@ -13,7 +13,7 @@ export default async function Page({ params }: PageProps<'/[locale]/account'>) {
   const t = await getTranslations({ locale, namespace: 'Account' });
   return (
     <div className="mx-auto w-full max-w-2xl space-y-6">
-      <h1 className="text-2xl font-bold">{t('title')}</h1>
+      <h1 className="page-title">{t('title')}</h1>
       <AccountSettingsGuarded />
     </div>
   );
