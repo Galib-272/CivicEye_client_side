@@ -28,7 +28,7 @@ function checksFromError(error: ApiClientError): Readiness['checks'] {
   return checks;
 }
 
-export async function fetchReadiness(client = createApiClient()): Promise<Readiness> {
+async function fetchReadiness(client = createApiClient()): Promise<Readiness> {
   try {
     const data = await callApi(() => client.GET('/api/v1/health/ready'));
     return { ready: true, checks: data.checks, apiReachable: true };

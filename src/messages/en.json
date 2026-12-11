@@ -117,6 +117,13 @@
     "home": "Go to the home page",
     "report": "Report an issue"
   },
+  "PageError": {
+    "heading": "Something went wrong",
+    "body": "This page could not be shown. Please try again; if it keeps happening, come back in a few minutes.",
+    "reference": "Reference: {id}",
+    "retry": "Try again",
+    "home": "Go to the home page"
+  },
   "Nav": {
     "signIn": "Sign in",
     "register": "Create account",
@@ -911,6 +918,7 @@
     "loadFailed": "The map data could not be loaded. Try again in a moment.",
     "openReport": "Open the report",
     "mapLabel": "Map of public reports. Use the list view for a keyboard-friendly list.",
+    "loading": "Loading the map…",
     "unavailable": "The map could not be loaded on this device. Use the list view instead.",
     "legend": "Pin colours",
     "stages": {
@@ -920,7 +928,7 @@
     },
     "nearbyHeading": "Already reported nearby?",
     "nearbyHint": "These public reports are close by. If one is your problem, you can follow it instead of sending a new report.",
-    "distance": "{meters} m away",
+    "distance": "{meters, plural, =0 {Very close} other {About # m away}}",
     "routedTo": "This report will go to: {name}",
     "noOrganization": "No organization covers this place yet; a CivicEye administrator will assign the report.",
     "severalOrganizations": "Several organizations cover this place; a CivicEye administrator will assign the report."

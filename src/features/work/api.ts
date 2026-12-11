@@ -1,16 +1,5 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiClient, callApi } from '@/lib/api/client';
-import type { operations } from '@/types/api.generated';
-
-type Data<Op extends keyof operations> = operations[Op]['responses'] extends {
-  200: { content: { 'application/json': { data: infer D } } };
-}
-  ? D
-  : never;
-
-export type TaskItem = Data<'WorkController_tasks_v1'>[number];
-export type Task = Data<'WorkController_task_v1'>;
-export type WorkMembership = Data<'WorkController_memberships_v1'>[number];
 export type TaskGroup = 'TO_ACCEPT' | 'ACTIVE' | 'WAITING' | 'DONE';
 export const TASK_GROUPS: TaskGroup[] = ['TO_ACCEPT', 'ACTIVE', 'WAITING', 'DONE'];
 

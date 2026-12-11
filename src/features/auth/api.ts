@@ -10,13 +10,10 @@ type Data<Op extends keyof operations> = operations[Op]['responses'] extends {
   : never;
 
 export type AuthState = Data<'AuthController_me_v1'>;
-export type SelfUser = AuthState['user'];
 export type MfaState = AuthState['mfa'];
-export type Session = Data<'SessionsController_list_v1'>[number];
-export type MfaStatus = Data<'MfaController_status_v1'>;
 export type ErrorCode = components['schemas']['ErrorCode'];
 
-export const AUTH_QUERY_KEY = ['auth', 'me'] as const;
+const AUTH_QUERY_KEY = ['auth', 'me'] as const;
 
 /** null = signed out. */
 async function fetchAuthState(): Promise<AuthState | null> {
@@ -157,8 +154,6 @@ export function useMfaStatus() {
     queryFn: () => callApi(() => apiClient().GET('/api/v1/auth/mfa')),
   });
 }
-
-export type SignInMethods = Data<'SignInMethodsController_methods_v1'>;
 
 export function useSignInMethods() {
   return useQuery({

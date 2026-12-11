@@ -17,7 +17,7 @@ const publicEnvSchema = z.object({
     .transform((value) => value === 'true'),
 });
 
-export type PublicEnv = z.infer<typeof publicEnvSchema>;
+type PublicEnv = z.infer<typeof publicEnvSchema>;
 
 /**
  * Validates browser-visible configuration. NEXT_PUBLIC_* variables must be referenced

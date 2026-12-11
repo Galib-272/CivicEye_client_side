@@ -8,10 +8,9 @@ type Data<Op extends keyof operations> = operations[Op]['responses'] extends {
   ? D
   : never;
 
-export type MapReports = Data<'MapController_reports_v1'>;
+type MapReports = Data<'MapController_reports_v1'>;
 export type MapPoint = MapReports['reports'][number];
 export type OrganizationArea = Data<'MapController_organizations_v1'>[number];
-export type NearbyReport = Data<'MapController_nearby_v1'>[number];
 
 export interface Bounds {
   minLng: number;
@@ -28,7 +27,7 @@ export interface MapFilters {
 }
 
 /** The API serves at most a 3° box; wider views ask the user to zoom in. */
-export const MAX_SPAN = 3;
+const MAX_SPAN = 3;
 export const isTooWide = (bounds: Bounds) =>
   bounds.maxLng - bounds.minLng > MAX_SPAN || bounds.maxLat - bounds.minLat > MAX_SPAN;
 

@@ -8,8 +8,6 @@ type Data<Op extends keyof operations> = operations[Op]['responses'] extends {
   ? D
   : never;
 
-export type NotificationItem = Data<'NotificationsController_list_v1'>[number];
-export type NotificationType = NotificationItem['type'];
 export type Preferences = Data<'NotificationsController_preferences_v1'>;
 export type DeliveryHealth = Data<'DeliveryHealthController_health_v1'>;
 

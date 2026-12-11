@@ -2,7 +2,7 @@ import createClient from 'openapi-fetch';
 import type { components, paths } from '@/types/api.generated';
 import { parsePublicEnv } from '@/lib/env';
 
-export type ApiErrorBody = components['schemas']['ApiErrorDto'];
+type ApiErrorBody = components['schemas']['ApiErrorDto'];
 export type ErrorCode = components['schemas']['ErrorCode'];
 
 /**
@@ -70,7 +70,7 @@ export function apiClient(): ReturnType<typeof createApiClient> {
  * Converts an openapi-fetch result into the envelope's data, throwing ApiClientError for
  * error envelopes and unexpected bodies. Never trusts a response that is not an envelope.
  */
-export function unwrap<T>(result: {
+function unwrap<T>(result: {
   data?: { success: true; data: T };
   error?: unknown;
   response: Response;

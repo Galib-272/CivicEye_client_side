@@ -95,7 +95,7 @@ test('the report form says who will receive the report and shows nearby reports'
           publicId: ORIGINAL_ID,
           title: 'Pothole at the same bus stop',
           status: 'UNDER_REVIEW',
-          distanceM: 20,
+          distanceM: 50,
           submittedAt: '2026-11-05T06:00:00.000Z',
         },
       ]),
@@ -112,7 +112,7 @@ test('the report form says who will receive the report and shows nearby reports'
   ).toBeVisible();
   await expect(page.getByText('Already reported nearby?')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Pothole at the same bus stop' })).toBeVisible();
-  await expect(page.getByText('20 m away')).toBeVisible();
+  await expect(page.getByText('About 50 m away')).toBeVisible();
 });
 
 test('a reviewer links a report to its original', async ({ page }) => {

@@ -9,13 +9,9 @@ type Data<Op extends keyof operations> = operations[Op]['responses'] extends {
   : never;
 
 export type Range = { from?: string; to?: string };
-export type CitizenDashboard = Data<'MyDashboardsController_citizen_v1'>;
-export type WorkerDashboard = Data<'MyDashboardsController_worker_v1'>;
-export type OrganizationAnalytics = Data<'OrganizationAnalyticsController_organization_v1'>;
-export type PlatformAnalytics = Data<'PlatformAnalyticsController_platform_v1'>;
+type OrganizationAnalytics = Data<'OrganizationAnalyticsController_organization_v1'>;
 export type Duration = OrganizationAnalytics['times']['review'];
-export type CaseListItem = Data<'ModerationController_list_v1'>[number];
-export type CaseDetail = Data<'ModerationController_detail_v1'>;
+type CaseDetail = Data<'ModerationController_detail_v1'>;
 export type ActionKind = CaseDetail['allowedActions'][number];
 export type FlagReason = CaseDetail['flags'][number]['reason'];
 export type AuditEntry = Data<'AdminAuditController_list_v1'>[number];

@@ -19,22 +19,20 @@ type Body<Op extends keyof operations> = operations[Op] extends {
   : never;
 
 export type PublicReport = Data<'ReportsController_list_v1'>[number];
-export type ReportView = Data<'ReportsController_get_v1'>;
+type ReportView = Data<'ReportsController_get_v1'>;
 export type OwnReport = Data<'ReportsController_create_v1'>;
-export type HistoryEntry = Data<'ReportsController_history_v1'>[number];
 export type TriageItem = Data<'AdminReportsController_triage_v1'>[number];
 export type ReportStatus = PublicReport['status'];
-export type CreateReportInput = Body<'ReportsController_create_v1'>;
-export type UpdateReportInput = Body<'ReportsController_update_v1'>;
-export type MediaView = Data<'MediaController_view_v1'>;
-export type PublicUpdate = Data<'ReportsController_updates_v1'>[number];
-export type ProvideInformationInput = Body<'ReportsController_provideInformation_v1'>;
+type CreateReportInput = Body<'ReportsController_create_v1'>;
+type UpdateReportInput = Body<'ReportsController_update_v1'>;
+type MediaView = Data<'MediaController_view_v1'>;
+type ProvideInformationInput = Body<'ReportsController_provideInformation_v1'>;
 
 export function isOwnReport(report: ReportView): report is OwnReport {
   return 'version' in report;
 }
 
-export const reportKeys = {
+const reportKeys = {
   detail: (publicId: string) => ['reports', publicId] as const,
   history: (publicId: string) => ['reports', publicId, 'history'] as const,
   updates: (publicId: string) => ['reports', publicId, 'updates'] as const,

@@ -7,7 +7,7 @@ import type { AuthState } from './api';
 import { RequireAuth } from './require-auth';
 
 /** Shows a permission-denied message instead of admin pages for other users. */
-export function PermissionDenied() {
+function PermissionDenied() {
   const t = useTranslations('Denied');
   return (
     <div className="max-w-xl space-y-4">

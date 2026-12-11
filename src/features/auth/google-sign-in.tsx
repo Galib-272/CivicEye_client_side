@@ -20,7 +20,7 @@ const FAILURES = [
 ] as const;
 type GoogleFailure = (typeof FAILURES)[number];
 
-export function useSignInOptions() {
+function useSignInOptions() {
   return useQuery({
     queryKey: ['auth', 'options'],
     queryFn: () => callApi(() => apiClient().GET('/api/v1/auth/options')),
@@ -32,7 +32,7 @@ export function useSignInOptions() {
  * The API address that starts the Google sign-in. It is opened as a normal page (not fetched),
  * because Google must show its own account chooser.
  */
-export function googleStartUrl(locale: string, next: string): string {
+function googleStartUrl(locale: string, next: string): string {
   const params = new URLSearchParams({ locale });
   if (next !== '/account') params.set('next', next);
   return `${parsePublicEnv().NEXT_PUBLIC_API_URL}/api/v1/auth/google/start?${params.toString()}`;

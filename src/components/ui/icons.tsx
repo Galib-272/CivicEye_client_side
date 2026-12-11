@@ -87,7 +87,7 @@ export function Icon({
 }
 
 /** CivicEye mark: a map pin with an eye, on a deep-teal tile. */
-export function LogoMark({ className = 'h-9 w-9' }: { className?: string }) {
+function LogoMark({ className = 'h-9 w-9' }: { className?: string }) {
   return (
     <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false" className={className}>
       <rect width="40" height="40" rx="11" fill="#264653" />

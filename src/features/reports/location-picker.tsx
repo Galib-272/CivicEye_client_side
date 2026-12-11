@@ -7,7 +7,7 @@ import { TextField } from '@/components/ui/text-field';
 import { LocationMap, type MapPoint } from './location-map';
 
 /** Same bounds the API enforces (launch country: Bangladesh). */
-export const SERVICE_BOUNDS = { minLat: 20.3, maxLat: 26.8, minLng: 88.0, maxLng: 92.8 } as const;
+const SERVICE_BOUNDS = { minLat: 20.3, maxLat: 26.8, minLng: 88.0, maxLng: 92.8 } as const;
 
 export function inServiceBounds(point: MapPoint): boolean {
   return (

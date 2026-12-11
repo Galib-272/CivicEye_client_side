@@ -133,6 +133,7 @@ Open http://localhost:3000. It sends you to `/en` or `/bn`. The page http://loca
 | `NEXT_PUBLIC_API_URL`              | always    | Address of the API (`http://localhost:4000` locally)                                     |
 | `API_PROXY_TARGET`                 | live only | The API's real address. The website forwards `/api/*` there, so cookies stay on one site |
 | `NEXT_PUBLIC_REALTIME_URL`         | live only | Where live updates connect when the API is forwarded                                     |
+| `API_PROXY_SECRET`                 | live only | Shared with the API so it can count each visitor's requests separately                   |
 | `NEXT_PUBLIC_ENABLE_SYSTEM_STATUS` | no        | Show `/system-status` in a production build                                              |
 
 `NEXT_PUBLIC_*` values end up in the browser, so they must never be secret.
@@ -166,7 +167,7 @@ Open http://localhost:3000. It sends you to `/en` or `/bn`. The page http://loca
 
 |     🧪 Unit tests     |     🎭 End-to-end tests     |         🌐 Pages         |  🗣️ Languages  |
 | :-------------------: | :-------------------------: | :----------------------: | :------------: |
-|        **35**         |           **178**           |          **42**          |     **2**      |
+|        **38**         |           **190**           |          **42**          |     **2**      |
 | translations, helpers | desktop and phone, with axe | public, workspace, admin | English, বাংলা |
 
 The end-to-end tests run against a production build with a fake API, so they need no server. Every push runs [GitHub Actions](.github/workflows/ci.yml): formatting, lint, the API types check, type checks, unit tests, end-to-end and accessibility tests on desktop and phone, and a dependency audit.

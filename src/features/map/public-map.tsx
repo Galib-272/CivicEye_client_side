@@ -101,6 +101,8 @@ function ReportsMap({
   const ready = useRef(false);
   const latest = useRef({ points, areas, onBounds, statusLabel, openLabel });
   const [unavailable, setUnavailable] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const loadingText = useTranslations('Map')('loading');
 
   useEffect(() => {
     latest.current = { points, areas, onBounds, statusLabel, openLabel };
@@ -137,6 +139,9 @@ function ReportsMap({
         });
       };
 
+      instance.once('idle', () => {
+        if (!cancelled) setLoaded(true);
+      });
       instance.on('load', () => {
         instance.addSource('areas', { type: 'geojson', data: toAreas(latest.current.areas ?? []) });
         instance.addLayer({
@@ -279,12 +284,24 @@ function ReportsMap({
     );
   }
   return (
-    <div
-      ref={container}
-      role="region"
-      aria-label={label}
-      className="border-border bg-surface h-[65vh] min-h-80 overflow-hidden rounded-xl border"
-    />
+    <div className="relative">
+      <div
+        ref={container}
+        role="region"
+        aria-label={label}
+        aria-busy={!loaded}
+        className="border-border bg-surface h-[65vh] min-h-80 overflow-hidden rounded-xl border"
+      />
+      {loaded ? null : (
+        <p
+          role="status"
+          className="text-muted pointer-events-none absolute inset-0 flex items-center justify-center gap-2 text-sm"
+        >
+          <span className="border-accent h-4 w-4 animate-spin rounded-full border-2 border-t-transparent" />
+          {loadingText}
+        </p>
+      )}
+    </div>
   );
 }
 

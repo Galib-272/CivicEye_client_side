@@ -12,8 +12,6 @@ type Data<Op extends keyof operations> = operations[Op]['responses'] extends {
     ? D
     : never;
 
-export type QueueItem = Data<'OrganizationReportsController_queue_v1'>[number];
-export type QueueCounts = Data<'OrganizationReportsController_counts_v1'>;
 export type QueueTab =
   | 'NEW'
   | 'UNDER_REVIEW'
@@ -27,10 +25,6 @@ export type Worker = Data<'OrganizationWorkController_workers_v1'>[number];
 export type Assignment = WorkspaceReport['assignments'][number];
 export type VerificationOutcome = 'APPROVED' | 'REJECTED' | 'NEEDS_MORE_EVIDENCE';
 export type WorkspaceReport = Data<'OrganizationReportsController_get_v1'>;
-export type WorkspaceHistoryEntry = Data<'OrganizationReportsController_history_v1'>[number];
-export type InternalNote = Data<'OrganizationReportsController_notes_v1'>[number];
-export type OrganizationUpdate = Data<'OrganizationReportsController_updates_v1'>[number];
-export type TransferTarget = Data<'OrganizationReportsController_transferTargets_v1'>[number];
 export type RejectionReason = NonNullable<WorkspaceReport['rejection']>['reason'];
 
 export const QUEUE_TABS: QueueTab[] = [
@@ -61,7 +55,7 @@ export type WorkspaceScope = { kind: 'organization'; organizationId: string } | 
 const scopeKey = (scope: WorkspaceScope) =>
   scope.kind === 'organization' ? scope.organizationId : 'admin';
 
-export const reviewKeys = {
+const reviewKeys = {
   all: ['review'] as const,
   queue: (organizationId: string, tab: QueueTab, page: number) =>
     ['review', organizationId, 'queue', tab, page] as const,
@@ -428,7 +422,7 @@ export function useHideUpdate(publicId: string) {
 
 // ─── Advisory AI ──────────────────────────────────────────────────────────────
 
-export type AiView = Data<'OrganizationAiController_view_v1'>;
+type AiView = Data<'OrganizationAiController_view_v1'>;
 export type AiPrediction = AiView['predictions'][number];
 export type AiLabel = 'pothole' | 'crack' | 'asphalt_damage' | 'no_damage';
 export type AiReviewBody =

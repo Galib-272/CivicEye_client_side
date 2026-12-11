@@ -20,24 +20,20 @@ type Body<Op extends keyof operations> = operations[Op] extends {
 
 export type Overview = Data<'OrganizationsController_overview_v1'>;
 export type AdminOrganization = Data<'AdminOrganizationsController_detail_v1'>;
-export type AdminOrganizationListItem = Data<'AdminOrganizationsController_list_v1'>[number];
-export type Member = Data<'OrganizationsController_members_v1'>[number];
+type Member = Data<'OrganizationsController_members_v1'>[number];
 export type Invitation = Data<'OrganizationsController_invitations_v1'>[number];
-export type ServiceArea = Data<'OrganizationsController_serviceAreasList_v1'>[number];
 export type Category = Data<'CategoriesController_list_v1'>[number];
-export type MyOrganization = Data<'OrganizationEnrollmentController_mine_v1'>[number];
-export type Overlap = Data<'AdminOrganizationsController_overlaps_v1'>[number];
 export type OrganizationRole = Member['role'];
 export type VerificationState = Overview['verificationState'];
-export type ProfileInput = Body<'OrganizationsController_updateProfile_v1'>;
-export type CreateOrganizationInput = Body<'AdminOrganizationsController_create_v1'>;
+type ProfileInput = Body<'OrganizationsController_updateProfile_v1'>;
+type CreateOrganizationInput = Body<'AdminOrganizationsController_create_v1'>;
 
 /** Whether a page acts as Super Admin (any organization) or as a member of one organization. */
 export type Scope = 'admin' | 'member';
 
 const path = (organizationId: string) => ({ params: { path: { organizationId } } });
 
-export const orgKeys = {
+const orgKeys = {
   all: ['organizations'] as const,
   overview: (id: string) => ['organizations', id, 'overview'] as const,
   admin: (id: string) => ['organizations', id, 'admin'] as const,

@@ -3,13 +3,51 @@ import createNextIntlPlugin from 'next-intl/plugin';
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
-// Baseline security headers. A nonce-based Content-Security-Policy is added with the
-// authenticated pages in Phase 2, where it is enforced through src/proxy.ts.
+/** Origins of an address and of its WebSocket twin, for connect-src (empty when unset). */
+function originsOf(url: string | undefined): string[] {
+  if (!url) return [];
+  try {
+    const origin = new URL(url).origin;
+    return [origin, origin.replace(/^http/, 'ws')];
+  } catch {
+    return [];
+  }
+}
+
+const isDev = process.env.NODE_ENV === 'development';
+
+/**
+ * Content-Security-Policy. Scripts may only come from this site: no third-party script can be
+ * loaded even if someone manages to inject markup. Inline scripts stay allowed because Next.js
+ * and the theme switch use them (a per-request nonce would turn every page dynamic).
+ * Photos are uploaded to and shown from signed storage links whose host is configured only on
+ * the API, so images and connections allow any HTTPS address.
+ */
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data:",
+  [
+    "connect-src 'self' https:",
+    ...originsOf(process.env.NEXT_PUBLIC_API_URL),
+    ...originsOf(process.env.NEXT_PUBLIC_REALTIME_URL),
+    ...(isDev ? ['ws:'] : []),
+  ].join(' '),
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join('; ');
+
 const securityHeaders = [
+  { key: 'Content-Security-Policy', value: contentSecurityPolicy },
   { key: 'X-Frame-Options', value: 'DENY' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-  // Geolocation is allowed for this origin only (map location picker, Phase 4).
+  // Geolocation is allowed for this origin only (map location picker).
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(self)' },
 ];
 
