@@ -189,7 +189,7 @@ Every push to `main` redeploys the website. On the free plan the API sleeps afte
 
 ## 📄 License
 
-© 2026 Syed Ahmad Galib. Built as a portfolio project. No open-source licence has been chosen yet, so all rights are reserved.
+© 2026 Syed Ahmad Galib. All rights reserved.
 
 <div align="center">
 
