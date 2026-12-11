@@ -48,7 +48,7 @@ export default function HomePage({ params }: PageProps<'/[locale]'>) {
       <section className="relative">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(600px_320px_at_88%_0%,color-mix(in_srgb,var(--mustard)_22%,transparent),transparent_70%),radial-gradient(520px_300px_at_0%_100%,color-mix(in_srgb,var(--sea)_16%,transparent),transparent_70%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(600px_320px_at_88%_0%,color-mix(in_srgb,var(--mustard)_22%,transparent),transparent_70%),radial-gradient(480px_260px_at_0%_70%,color-mix(in_srgb,var(--sea)_16%,transparent),transparent_70%)]"
         />
         <div className="container-page relative grid grid-cols-1 items-center gap-10 pt-10 pb-24 sm:pt-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-12 lg:pb-28">
           <div>

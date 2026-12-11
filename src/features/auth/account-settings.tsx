@@ -28,7 +28,7 @@ import { EmailPreferences } from '@/features/notifications/notifications-page';
 function Section({ title, children }: { title: string; children: ReactNode }) {
   const headingId = useId();
   return (
-    <section className="border-border space-y-4 rounded-lg border p-5" aria-labelledby={headingId}>
+    <section className="card space-y-4 p-5 sm:p-6" aria-labelledby={headingId}>
       <h2 id={headingId} className="text-xl font-semibold">
         {title}
       </h2>

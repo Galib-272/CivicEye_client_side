@@ -19,6 +19,8 @@
   --focus: #1f6f66;
   --notice-bg: #fbf3dc;
   --notice-fg: #5c4300;
+  --field: #ffffff;
+  --field-border: #e2dccf;
 
   /* Brand */
   --brand: #264653;
@@ -41,25 +43,28 @@
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --background: #0f1a1d;
-  --foreground: #edf2f1;
-  --muted: #a6b5b7;
-  --surface: #152428;
-  --surface-strong: #1d3035;
-  --border: #2a4046;
-  --accent: #6fd3c5;
-  --focus: #6fd3c5;
-  --notice-bg: #33290f;
+  /* Retro at night: deep teal layers instead of black, so pages, cards and fields stay apart. */
+  --background: #132a32;
+  --foreground: #f1f5f4;
+  --muted: #b3c6c9;
+  --surface: #1b3842;
+  --surface-strong: #234652;
+  --border: #335a66;
+  --field: #20434f;
+  --field-border: #3d6a77;
+  --accent: #74d8ca;
+  --focus: #74d8ca;
+  --notice-bg: #3a3017;
   --notice-fg: #f3d98e;
-
-  --brand: #8ec5d6;
-  --brand-bg: #1f4a57;
-  --brand-tint: #1a3239;
+  /* Retro palette, lifted for dark backgrounds */
+  --brand: #9fd0de;
+  --brand-bg: #2a5c6a;
+  --brand-tint: #22505c;
   --coral: #f08a6f;
   --mustard: #e9c46a;
   --sea: #3cc0ae;
-  --coral-ink: #f4a08a;
-  --sea-ink: #6fd3c5;
+  --coral-ink: #f6a690;
+  --sea-ink: #74d8ca;
   --mustard-ink: #f0d385;
   --primary: #f08a6f;
   --primary-hover: #f39c84;
@@ -207,17 +212,20 @@ body {
   .input {
     width: 100%;
     min-height: 2.75rem;
-    border: 1.5px solid var(--border);
+    border: 1.5px solid var(--field-border);
     border-radius: 0.75rem;
-    background: var(--surface);
+    background: var(--field);
     color: var(--foreground);
     padding: 0.55rem 0.85rem;
     transition:
       border-color 0.2s ease,
       box-shadow 0.2s ease;
   }
+  .input::placeholder {
+    color: var(--muted);
+  }
   .input:hover {
-    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--field-border));
   }
   .input:focus {
     border-color: var(--accent);
