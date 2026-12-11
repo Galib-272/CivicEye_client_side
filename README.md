@@ -74,7 +74,7 @@ Potholes, broken streetlights, blocked drains, piles of rubbish. Take a photo, d
   <img src="docs/screenshots/home-phone-bangla-dark.png" alt="Home page on a phone in Bangla, dark mode" width="30%" />
 </p>
 
-Every page is checked at 360 px wide, with no sideways scrolling. All 1,145 pieces of text exist in both English and Bangla, and a test makes sure neither language misses one.
+Every page is checked at 360 px wide, with no sideways scrolling. All 1,169 pieces of text exist in both English and Bangla, and a test makes sure neither language misses one.
 
 ## 🖼️ A closer look
 
@@ -96,6 +96,7 @@ Every page is checked at 360 px wide, with no sideways scrolling. All 1,145 piec
 | ♿ **Accessible**       | Aims for WCAG 2.2 AA. Automated axe checks run on pages in both languages, plus a skip link, keyboard focus styles, and a list view of the map for screen readers                                                                                   |
 | 🔒 **Private**          | Public pages never show the reporter, locations are rounded to about 100 m, and only the reporter and the organization see the photos                                                                                                               |
 | 🍪 **Secure sessions**  | The session cookie is `HttpOnly`, so page scripts can't read it. "Continue with Google" is a plain link with no Google script on the page. A CSRF token is kept in memory only, and email links keep their token out of the address bar and history |
+| 🧱 **Locked down**      | A Content Security Policy blocks scripts from any other website, plugins, framing and form posts to other sites. Every page also sends standard security headers                                                                                    |
 | 🔗 **Typed end to end** | The API client is generated from the server's OpenAPI file. If the server changes and the website isn't updated, CI fails                                                                                                                           |
 | 🌗 **Light and dark**   | Follows a saved choice with no flash on load, in a warm "retro" palette of teal, coral, mustard and sea green                                                                                                                                       |
 | 🗺️ **Free maps**        | MapLibre GL with OpenFreeMap tiles (OpenStreetMap data, no API key). Without WebGL, location still works by device or typed coordinates                                                                                                             |
@@ -170,7 +171,7 @@ Open http://localhost:3000. It sends you to `/en` or `/bn`. The page http://loca
 |        **38**         |           **190**           |          **42**          |     **2**      |
 | translations, helpers | desktop and phone, with axe | public, workspace, admin | English, বাংলা |
 
-The end-to-end tests run against a production build with a fake API, so they need no server. Every push runs [GitHub Actions](.github/workflows/ci.yml): formatting, lint, the API types check, type checks, unit tests, end-to-end and accessibility tests on desktop and phone, and a dependency audit.
+The end-to-end tests run against a production build with a fake API, so they need no server. On top of that, every role (citizen, Super Admin, Org Admin, reviewer and worker) has been tested by hand against the real API, taking one report from "submitted" to "fixed and confirmed". Every push runs [GitHub Actions](.github/workflows/ci.yml): formatting, lint, the API types check, type checks, unit tests, end-to-end and accessibility tests on desktop and phone, and a dependency audit.
 
 ## ☁️ Deployment
 
