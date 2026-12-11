@@ -20,7 +20,7 @@ describe('safeNextPath', () => {
     '',
     null,
   ])('falls back for the unsafe value %p', (value) => {
-    expect(safeNextPath(value)).toBe('/account');
+    expect(safeNextPath(value)).toBe('/dashboard');
   });
 });
 
@@ -37,7 +37,7 @@ describe('mfaRedirect', () => {
     expect(mfaRedirect('setup_required', '/admin/reports/triage')).toBe(
       '/two-factor/setup?next=%2Fadmin%2Freports%2Ftriage',
     );
-    expect(mfaRedirect('pending', '/account')).toBe('/two-factor');
+    expect(mfaRedirect('pending', '/dashboard')).toBe('/two-factor');
     expect(mfaRedirect('pending', '//attacker.example')).toBe('/two-factor');
   });
 });

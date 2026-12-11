@@ -8,6 +8,8 @@ import { Badge, Section } from '@/components/ui/section';
 import { RequireAuth } from '@/features/auth/require-auth';
 import { RequireSuperAdmin } from '@/features/auth/require-super-admin';
 import { errorMessage } from '@/features/auth/server-errors';
+import { useMyOrganizations } from '@/features/organizations/api';
+import { useWorkMemberships } from '@/features/work/api';
 import { Link, useRouter } from '@/i18n/navigation';
 import {
   useDeliveryHealth,
@@ -133,28 +135,34 @@ export function NotificationsPage() {
   return <RequireAuth>{() => <Notifications />}</RequireAuth>;
 }
 
-const PREFERENCE_KEYS: Array<keyof Preferences> = [
-  'emailMyReports',
-  'emailMyTasks',
-  'emailOrganization',
-];
-
-/** Email choices on the account page. */
+/** Email choices on the account page; work emails are offered only to people who do that work. */
 export function EmailPreferences() {
   const t = useTranslations('Notifications');
   const tErrors = useTranslations('Errors');
   const preferences = usePreferences();
   const save = useSetPreferences();
+  const work = useWorkMemberships();
+  const organizations = useMyOrganizations();
   const [pending, setPending] = useState<Preferences | null>(null);
   const current = pending ?? preferences.data;
   if (!current) return null;
+
+  const isWorker = (work.data?.length ?? 0) > 0;
+  const reviewsReports = (organizations.data ?? []).some(
+    (organization) => organization.isActive && organization.role !== 'WORKER',
+  );
+  const preferenceKeys: Array<keyof Preferences> = [
+    'emailMyReports',
+    ...(isWorker ? (['emailMyTasks'] as const) : []),
+    ...(reviewsReports ? (['emailOrganization'] as const) : []),
+  ];
 
   return (
     <Section title={t('emailHeading')}>
       <p className="text-muted text-sm">{t('emailHint')}</p>
       {save.isError && <FormAlert tone="error">{errorMessage(save.error, tErrors)}</FormAlert>}
       <ul className="space-y-2">
-        {PREFERENCE_KEYS.map((key) => (
+        {preferenceKeys.map((key) => (
           <li key={key}>
             <label className="flex items-center gap-2">
               <input

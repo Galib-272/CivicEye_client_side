@@ -7,7 +7,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { FormAlert } from '@/components/ui/form-alert';
 import { apiClient, callApi } from '@/lib/api/client';
 import { parsePublicEnv } from '@/lib/env';
-import { safeNextPath } from './navigation';
+import { safeNextPath, DEFAULT_NEXT_PATH } from './navigation';
 
 /** Reasons the API sends back in ?google= when a Google sign-in did not finish. */
 const FAILURES = [
@@ -34,7 +34,7 @@ function useSignInOptions() {
  */
 function googleStartUrl(locale: string, next: string): string {
   const params = new URLSearchParams({ locale });
-  if (next !== '/account') params.set('next', next);
+  if (next !== DEFAULT_NEXT_PATH) params.set('next', next);
   return `${parsePublicEnv().NEXT_PUBLIC_API_URL}/api/v1/auth/google/start?${params.toString()}`;
 }
 

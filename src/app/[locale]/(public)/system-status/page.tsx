@@ -9,8 +9,14 @@ export async function generateMetadata({
   params,
 }: PageProps<'/[locale]/system-status'>): Promise<Metadata> {
   const { locale } = await params;
+  const robots = { index: false, follow: false };
+  // When hidden, the page answers 404, so its tab title must not reveal what it is.
+  if (!isSystemStatusEnabled()) {
+    const tNotFound = await getTranslations({ locale, namespace: 'NotFound' });
+    return { title: tNotFound('heading'), robots };
+  }
   const t = await getTranslations({ locale, namespace: 'SystemStatus' });
-  return { title: t('heading'), robots: { index: false, follow: false } };
+  return { title: t('heading'), robots };
 }
 
 /** Diagnostics page. Shown in development; hidden in production unless explicitly enabled. */
