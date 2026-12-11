@@ -377,7 +377,7 @@
     "confirmRemove": "Remove {name} from this organization?",
     "lastAdmin": "The only administrator cannot be removed or given another role.",
     "categoriesHeading": "Issue categories handled",
-    "categoriesHint": "Reports in these categories inside the service areas will be routed to this organization (from Phase 5).",
+    "categoriesHint": "Reports in these categories inside the service areas are routed to this organization.",
     "noCategories": "No categories selected.",
     "areasHeading": "Service areas",
     "noAreas": "No service areas yet.",

@@ -15,22 +15,24 @@ function originsOf(url: string | undefined): string[] {
 }
 
 const isDev = process.env.NODE_ENV === 'development';
+/** Local photo storage (SeaweedFS) is plain HTTP on this machine; only `next dev` allows it. */
+const localHttp = isDev ? ' http://localhost:* http://127.0.0.1:*' : '';
 
 /**
  * Content-Security-Policy. Scripts may only come from this site: no third-party script can be
  * loaded even if someone manages to inject markup. Inline scripts stay allowed because Next.js
  * and the theme switch use them (a per-request nonce would turn every page dynamic).
  * Photos are uploaded to and shown from signed storage links whose host is configured only on
- * the API, so images and connections allow any HTTPS address.
+ * the API, so images and connections allow any HTTPS address (plus local HTTP in development).
  */
 const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https:",
+  `img-src 'self' data: blob: https:${localHttp}`,
   "font-src 'self' data:",
   [
-    "connect-src 'self' https:",
+    `connect-src 'self' https:${localHttp}`,
     ...originsOf(process.env.NEXT_PUBLIC_API_URL),
     ...originsOf(process.env.NEXT_PUBLIC_REALTIME_URL),
     ...(isDev ? ['ws:'] : []),

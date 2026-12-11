@@ -1,10 +1,24 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useSyncExternalStore, type ReactNode } from 'react';
 import { usePathname, useRouter } from '@/i18n/navigation';
 import { isSigningOut, useAuthState, type AuthState } from './api';
 import { mfaRedirect } from './navigation';
+
+const noSubscription = () => () => {};
+
+/**
+ * False while React hydrates server HTML, true afterwards. The server always renders the
+ * loading text; a page section that hydrates late could otherwise find the sign-in state
+ * already cached and render different markup, which React reports as a hydration mismatch.
+ */
+const useHydrated = () =>
+  useSyncExternalStore(
+    noSubscription,
+    () => true,
+    () => false,
+  );
 
 /**
  * Client-side navigation guard: sends signed-out visitors to sign-in and users with
@@ -23,6 +37,7 @@ export function RequireAuth({
   const { data: auth, isPending, isError } = useAuthState();
   const router = useRouter();
   const pathname = usePathname();
+  const hydrated = useHydrated();
 
   const redirect =
     auth === null
@@ -37,6 +52,9 @@ export function RequireAuth({
     if (redirect) router.replace(redirect);
   }, [redirect, router]);
 
+  if (!hydrated) {
+    return <p aria-live="polite">{t('loading')}</p>;
+  }
   if (isError) {
     return <p role="alert">{tErrors('NETWORK_ERROR')}</p>;
   }
