@@ -1,8 +1,9 @@
 {
   "Metadata": {
     "title": "CivicEye",
-    "description": "Report, track and resolve civic infrastructure issues.",
-    "homeTitle": "CivicEye — Report & Track Civic Problems"
+    "description": "Report potholes, broken streetlights and other civic problems in Bangladesh, and follow them until they are fixed.",
+    "homeTitle": "CivicEye — Report & Track Civic Problems",
+    "imageAlt": "CivicEye: Report it. Track it. See it fixed."
   },
   "Layout": {
     "skipToContent": "Skip to main content",
@@ -162,7 +163,8 @@
     "categories": "Categories",
     "audit": "Audit log",
     "deliveryHealth": "Email delivery",
-    "appearance": "Theme"
+    "appearance": "Theme",
+    "users": "Users"
   },
   "Common": {
     "loading": "Loading…",
@@ -1173,6 +1175,39 @@
       "DELETED": "deleted"
     }
   },
+  "AdminUsers": {
+    "title": "Users",
+    "intro": "Every account on CivicEye. Suspend or deactivate an account to sign it out everywhere, or reactivate it. Every change needs a reason and is recorded in the audit log.",
+    "backToDashboard": "Back to the platform dashboard",
+    "search": "Name or email",
+    "searchButton": "Search",
+    "status": "Status",
+    "anyStatus": "Any status",
+    "none": "No accounts match.",
+    "count": "{count, plural, one {# account} other {# accounts}}",
+    "page": "Page {page} of {total}",
+    "superAdmin": "Super Admin",
+    "twoFactor": "two-step verification on",
+    "joined": "joined {date}",
+    "change": "Change account status",
+    "newStatus": "New status",
+    "choose": "Choose…",
+    "reason": "Reason (recorded in the audit log)",
+    "confirm": "Confirm",
+    "signOutWarning": "The person is signed out on every device and cannot sign in until the account is reactivated.",
+    "actions": {
+      "ACTIVE": "Reactivate",
+      "SUSPENDED": "Suspend",
+      "DEACTIVATED": "Deactivate"
+    },
+    "statuses": {
+      "ACTIVE": "Active",
+      "PENDING_VERIFICATION": "Email not verified",
+      "SUSPENDED": "Suspended",
+      "DEACTIVATED": "Deactivated",
+      "DELETED": "Deleted"
+    }
+  },
   "Audit": {
     "title": "Audit log",
     "intro": "Every security-relevant action, newest first. Entries cannot be changed or deleted.",
@@ -1272,7 +1307,7 @@
     "collectHeading": "What we store",
     "collectBody": "Your name, email address and password (stored only as a secure hash); the reports you send, with their photos, location and description; and basic security records such as sign-in times and devices.",
     "publicHeading": "What others can see",
-    "publicBody": "Public reports show the category, description, photos and a location rounded to about 100 m. Your name is never shown publicly or to organizations. Private reports are visible only to you and the responsible organization.",
+    "publicBody": "Public reports show the category, description and a location rounded to about 100 m. Photos are shown only to you and the responsible organization. Your name is never shown publicly or to organizations. Private reports are visible only to you and the responsible organization.",
     "photosHeading": "Photos",
     "photosBody": "Location and camera details are removed from photos when they are uploaded. Please avoid photographing people’s faces or vehicle number plates.",
     "emailHeading": "Emails",

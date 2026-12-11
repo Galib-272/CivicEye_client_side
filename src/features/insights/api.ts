@@ -199,3 +199,39 @@ export function useOrganizationAudit(organizationId: string, filters: AuditFilte
       ),
   });
 }
+
+export type AdminUser =
+  operations['AdminUsersController_list_v1']['responses'][200]['content']['application/json']['data'][number];
+export type UserStatus = AdminUser['status'];
+export type UserFilters = { q: string; status: UserStatus | ''; page: number };
+
+/** Super Admin: every account, newest first, with search and a status filter. */
+export function useAdminUsers({ q, status, page }: UserFilters) {
+  return useQuery({
+    queryKey: ['admin', 'users', q, status, page],
+    placeholderData: keepPreviousData,
+    queryFn: () =>
+      paged(() =>
+        apiClient().GET('/api/v1/admin/users', {
+          params: {
+            query: { page, limit: 25, ...(q ? { q } : {}), ...(status ? { status } : {}) },
+          },
+        }),
+      ),
+  });
+}
+
+/** Super Admin: suspend, deactivate or reactivate an account. Ends its sessions. */
+export function useSetUserStatus(userId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { status: 'ACTIVE' | 'SUSPENDED' | 'DEACTIVATED'; reason: string }) =>
+      callApi(() =>
+        apiClient().PATCH('/api/v1/admin/users/{userId}/status', {
+          params: { path: { userId } },
+          body,
+        }),
+      ),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['admin', 'users'] }),
+  });
+}

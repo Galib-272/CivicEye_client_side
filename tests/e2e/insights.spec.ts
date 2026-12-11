@@ -371,6 +371,52 @@ test('a Super Admin filters the audit log', async ({ page }) => {
   expect(results.violations).toEqual([]);
 });
 
+test('a Super Admin suspends and reactivates an account', async ({ page }) => {
+  const TARGET = '01960000-0000-7000-8000-0000000000d4';
+  let status: 'ACTIVE' | 'SUSPENDED' = 'ACTIVE';
+  const changes: unknown[] = [];
+  await mockApi(page, {
+    ...signedInAs('SUPER_ADMIN'),
+    'GET /admin/users': () =>
+      ok([
+        {
+          id: TARGET,
+          email: 'rahim@example.test',
+          name: 'Rahim Uddin',
+          status,
+          platformRole: 'CITIZEN',
+          emailVerified: true,
+          mfaEnabled: false,
+          createdAt: '2026-10-01T07:00:00.000Z',
+        },
+      ]),
+    [`PATCH /admin/users/${TARGET}/status`]: (route) => {
+      const body = route.request().postDataJSON() as { status: typeof status };
+      changes.push(body);
+      status = body.status;
+      return ok({ id: TARGET, status });
+    },
+  });
+  await page.goto('/en/admin/users');
+  await expect(page.getByRole('heading', { name: 'Users' })).toBeVisible();
+  await expect(page.getByText('Rahim Uddin')).toBeVisible();
+  await page.getByText('Change account status').click();
+  await page.getByLabel('New status').selectOption('SUSPENDED');
+  await expect(page.getByText('signed out on every device')).toBeVisible();
+  await page.getByLabel('Reason (recorded in the audit log)').fill('Repeated fake reports.');
+  const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
+  expect(results.violations).toEqual([]);
+  await page.getByRole('button', { name: 'Confirm' }).click();
+  await expect(page.getByRole('listitem').getByText('Suspended', { exact: true })).toBeVisible();
+  // A suspended account can only be reactivated.
+  await page.getByText('Change account status').click();
+  await expect(page.getByLabel('New status').locator('option')).toHaveText([
+    'Choose…',
+    'Reactivate',
+  ]);
+  expect(changes).toEqual([{ status: 'SUSPENDED', reason: 'Repeated fake reports.' }]);
+});
+
 test('the platform dashboard is in Bangla too', async ({ page }) => {
   await mockApi(page, {
     ...signedInAs('SUPER_ADMIN'),

@@ -32,6 +32,12 @@ Potholes, broken streetlights, blocked drains, piles of rubbish. Take a photo, d
   <img src="docs/screenshots/home-dark.png" alt="CivicEye home page in dark mode" width="49%" />
 </p>
 
+<p align="center">
+  <img src="docs/demo.gif" alt="A 20-second tour: a citizen reports a pothole, the city corporation reviews it with an AI suggestion, a field worker gets the task, and everyone follows the progress" width="90%" />
+  <br />
+  <sub>A 20-second tour, from report to repair (local copy with test data)</sub>
+</p>
+
 ## 🧭 How it works
 
 <div align="center">
@@ -65,6 +71,7 @@ Potholes, broken streetlights, blocked drains, piles of rubbish. Take a photo, d
 
 - Create and verify organizations, upload their service areas, and route reports no one covers
 - Moderation cases, a platform-wide dashboard, a full audit log and email delivery health
+- **Users:** search every account, suspend or deactivate one (it is signed out everywhere), and reactivate it later, always with a reason for the audit log
 
 ## 📱 Made for phones, in two languages
 
@@ -86,6 +93,10 @@ Every page is checked at 360 px wide, with no sideways scrolling. All 1,169 piec
   <tr>
     <td width="50%"><img src="docs/screenshots/org-dashboard-light.png" alt="Organization dashboard" /><p align="center"><b>Organization dashboard</b> (sample data)</p></td>
     <td width="50%"><img src="docs/screenshots/how-it-works.png" alt="How it works page" /><p align="center"><b>How it works</b> for each kind of user</p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/review-ai.png" alt="AI suggestion on a report, with a yellow box around the pothole" /><p align="center"><b>AI suggestion</b> for reviewers: the yellow box shows where it saw damage</p></td>
+    <td width="50%"><img src="docs/screenshots/worker-task.png" alt="A field worker's task page" /><p align="center"><b>A worker's task</b> with the reviewer's instructions</p></td>
   </tr>
 </table>
 
@@ -168,7 +179,7 @@ Open http://localhost:3000. It sends you to `/en` or `/bn`. The page http://loca
 
 |     🧪 Unit tests     |     🎭 End-to-end tests     |         🌐 Pages         |  🗣️ Languages  |
 | :-------------------: | :-------------------------: | :----------------------: | :------------: |
-|        **38**         |           **190**           |          **42**          |     **2**      |
+|        **38**         |           **192**           |          **43**          |     **2**      |
 | translations, helpers | desktop and phone, with axe | public, workspace, admin | English, বাংলা |
 
 The end-to-end tests run against a production build with a fake API, so they need no server. On top of that, every role (citizen, Super Admin, Org Admin, reviewer and worker) has been tested by hand against the real API, taking one report from "submitted" to "fixed and confirmed". Every push runs [GitHub Actions](.github/workflows/ci.yml): formatting, lint, the API types check, type checks, unit tests, end-to-end and accessibility tests on desktop and phone, and a dependency audit.

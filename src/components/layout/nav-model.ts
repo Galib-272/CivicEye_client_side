@@ -91,6 +91,7 @@ export function useAccountNav() {
           { href: '/admin/analytics', label: t('insights'), icon: 'chart' },
           { href: '/admin/organizations', label: t('admin'), icon: 'building' },
           { href: '/admin/moderation', label: t('moderation'), icon: 'flag' },
+          { href: '/admin/users', label: t('users'), icon: 'users' },
           { href: '/admin/categories', label: t('categories'), icon: 'layers' },
           { href: '/admin/audit', label: t('audit'), icon: 'list' },
           { href: '/admin/delivery-health', label: t('deliveryHealth'), icon: 'activity' },

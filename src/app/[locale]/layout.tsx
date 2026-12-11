@@ -10,6 +10,7 @@ import { THEME_INIT_SCRIPT } from '@/components/layout/theme';
 import { Logo } from '@/components/ui/icons';
 import { QueryProvider } from '@/components/providers/query-provider';
 import { routing } from '@/i18n/routing';
+import { SITE_URL } from '@/lib/site-url';
 import '../globals.css';
 
 const latin = Noto_Sans({ variable: '--font-latin', subsets: ['latin'], display: 'swap' });
@@ -27,9 +28,20 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'Metadata' });
   return {
+    metadataBase: new URL(SITE_URL),
     title: { default: t('homeTitle'), template: `%s · ${t('title')}` },
     applicationName: t('title'),
     description: t('description'),
+    // The picture and text shown when someone shares a link on Facebook, WhatsApp, X…
+    openGraph: {
+      type: 'website',
+      siteName: t('title'),
+      title: t('homeTitle'),
+      description: t('description'),
+      locale: locale === 'bn' ? 'bn_BD' : 'en_US',
+      images: [{ url: '/og.png', width: 1200, height: 630, alt: t('imageAlt') }],
+    },
+    twitter: { card: 'summary_large_image' },
   };
 }
 
