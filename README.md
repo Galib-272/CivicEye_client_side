@@ -1,120 +1,201 @@
-# CivicEye — client
+<div align="center">
 
-Web app for **CivicEye**, a civic issue reporting, tracking and resolution platform. Citizens
-report problems such as potholes or broken streetlights, the responsible organization reviews and
-repairs them, and an authorized person verifies the work.
+<img src="docs/banner.svg" alt="CivicEye — Report it. Track it. See it fixed." width="100%" />
 
-The API lives in a separate repository: [CivicEye_server_side](https://github.com/Galib-272/CivicEye_server_side).
+<br />
 
-> **Status: Phase 3 (organizations).** Accounts, two-factor and account settings, plus
-> organization administration, organization workspaces and invitations, in English and Bangla.
-> Reporting and maps come in later phases.
+[![Live website](https://img.shields.io/badge/Live_website-open_CivicEye-e76f51?style=for-the-badge&logo=vercel&logoColor=white)](https://civic-eye-client-side.vercel.app)
+[![Live API](https://img.shields.io/badge/Live_API-health_check-2a9d8f?style=for-the-badge&logo=render&logoColor=white)](https://civiceye-api-ra28.onrender.com/api/v1/health/live)
+[![Server repo](https://img.shields.io/badge/Server_repo-GitHub-264653?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Galib-272/CivicEye_server_side)
 
-## Deployment
+![Next.js 16](https://img.shields.io/badge/Next.js_16-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![React 19](https://img.shields.io/badge/React_19-149ECA?style=flat-square&logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![TanStack Query](https://img.shields.io/badge/TanStack_Query-FF4154?style=flat-square&logo=reactquery&logoColor=white)
+![MapLibre](https://img.shields.io/badge/MapLibre_GL-396CB2?style=flat-square&logo=maplibre&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white)
+![WCAG 2.2 AA](https://img.shields.io/badge/WCAG_2.2-AA-264653?style=flat-square)
 
-Hosted on Vercel; `/api/*` is forwarded to the API (`API_PROXY_TARGET`, see `next.config.ts`). Step-by-step guide: `civiceye_server_side/docs/deploy.md`.
+### See a problem in your city? Report it, and follow it until it's fixed.
 
-## Stack
+Potholes, broken streetlights, blocked drains, piles of rubbish. Take a photo, drop a pin, and CivicEye sends it to the city organization responsible for that place. Then watch every step, from review to a repair that someone has checked.
 
-Next.js (App Router) · React · TypeScript · Tailwind CSS · next-intl (English and Bangla) ·
-TanStack Query · a typed API client generated from the server's OpenAPI document.
+**English & বাংলা · light & dark · phone to desktop · free for everyone**
 
-## Prerequisites
+</div>
 
-- **Node.js 24 LTS** (see [`.nvmrc`](.nvmrc)) and npm
-- A running CivicEye API for anything that talks to the server (see the server repository)
+---
 
-## Local setup
+<p align="center">
+  <img src="docs/screenshots/home-light.png" alt="CivicEye home page in light mode" width="49%" />
+  <img src="docs/screenshots/home-dark.png" alt="CivicEye home page in dark mode" width="49%" />
+</p>
+
+## 🧭 How it works
+
+<div align="center">
+
+|                             📸 **1. Report**                             |                                 🏛️ **2. Review**                                 |                           🦺 **3. Repair**                           |                                    ✅ **4. Verify**                                     |
+| :----------------------------------------------------------------------: | :------------------------------------------------------------------------------: | :------------------------------------------------------------------: | :-------------------------------------------------------------------------------------: |
+| Photo, category and a pin on the map. Your name is never shown publicly. | The city organization covering that spot checks the report, or asks for details. | A field worker is assigned, posts progress and uploads after photos. | Someone other than the worker checks the repair. Then you can say if it's really fixed. |
+
+</div>
+
+## ✨ Features
+
+### 🙋 For citizens
+
+- **Report in four clear steps:** what's wrong, photos, where (map pin, device location or typed coordinates), and who can see it
+- **Duplicate hint:** see similar reports nearby before you submit
+- **Follow your reports:** a timeline of every status, information requests you can answer, and an "Is it fixed?" button at the end
+- **Live notifications:** the bell updates the moment something changes, with no refresh
+- **Secure account:** email verification, password reset, two-factor codes, and a list of signed-in devices you can sign out
+
+### 🏛️ For city organizations
+
+- **Review queue** by status, with a workspace for each report: decisions, information requests, transfers, internal notes and public updates
+- **Field work:** assign workers, follow their progress, and verify their completion photos
+- **Worker app:** tasks, accept or decline, progress notes with photos, submit the finished work
+- **Dashboard:** open work, volumes, review and repair times, workers, categories, areas and a 12-week trend
+- **Audit log** of everything done in the organization
+
+### 🛡️ For Super Admins
+
+- Create and verify organizations, upload their service areas, and route reports no one covers
+- Moderation cases, a platform-wide dashboard, a full audit log and email delivery health
+
+## 📱 Made for phones, in two languages
+
+<p align="center">
+  <img src="docs/screenshots/home-phone.png" alt="Home page on a phone in English" width="30%" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="docs/screenshots/home-phone-bangla-dark.png" alt="Home page on a phone in Bangla, dark mode" width="30%" />
+</p>
+
+Every page is checked at 360 px wide, with no sideways scrolling. All 1,145 pieces of text exist in both English and Bangla, and a test makes sure neither language misses one.
+
+## 🖼️ A closer look
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/map.png" alt="Public map of reports" /><p align="center"><b>Public map</b> with filters and organization areas</p></td>
+    <td width="50%"><img src="docs/screenshots/report-detail.png" alt="A public report page" /><p align="center"><b>A public report:</b> status, organization and rough location</p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/org-dashboard-light.png" alt="Organization dashboard" /><p align="center"><b>Organization dashboard</b> (sample data)</p></td>
+    <td width="50%"><img src="docs/screenshots/how-it-works.png" alt="How it works page" /><p align="center"><b>How it works</b> for each kind of user</p></td>
+  </tr>
+</table>
+
+## 💡 What makes it solid
+
+|                         |                                                                                                                                                                           |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ♿ **Accessible**       | Aims for WCAG 2.2 AA. Automated axe checks run on pages in both languages, plus a skip link, keyboard focus styles, and a list view of the map for screen readers         |
+| 🔒 **Private**          | Public pages never show the reporter, locations are rounded to about 100 m, and only the reporter and the organization see the photos                                     |
+| 🍪 **Secure sessions**  | The session cookie is `HttpOnly`, so page scripts can't read it. A CSRF token is kept in memory only, and email links keep their token out of the address bar and history |
+| 🔗 **Typed end to end** | The API client is generated from the server's OpenAPI file. If the server changes and the website isn't updated, CI fails                                                 |
+| 🌗 **Light and dark**   | Follows a saved choice with no flash on load, in a warm "retro" palette of teal, coral, mustard and sea green                                                             |
+| 🗺️ **Free maps**        | MapLibre GL with OpenFreeMap tiles (OpenStreetMap data, no API key). Without WebGL, location still works by device or typed coordinates                                   |
+
+## 🏗️ Tech stack
+
+| Purpose      | Technology                                                        |
+| ------------ | ----------------------------------------------------------------- |
+| Framework    | Next.js 16 (App Router, Turbopack) and React 19                   |
+| Language     | TypeScript                                                        |
+| Styling      | Tailwind CSS 4 with a custom design system and SVG illustrations  |
+| Data         | TanStack Query, `openapi-fetch` with types generated from the API |
+| Forms        | React Hook Form and Zod                                           |
+| Languages    | next-intl (English and Bangla, `/en/…` and `/bn/…`)               |
+| Maps         | MapLibre GL and OpenFreeMap                                       |
+| Live updates | Socket.IO client                                                  |
+| Tests        | Vitest (unit), Playwright with axe (end-to-end and accessibility) |
+
+## 🚀 Run it locally
+
+You need **Node.js 24** and the [CivicEye API](https://github.com/Galib-272/CivicEye_server_side) running on port 4000.
 
 ```bash
+git clone https://github.com/Galib-272/CivicEye_client_side.git
+cd CivicEye_client_side
 cp .env.example .env.local
 npm install
 npm run dev
 ```
 
-- App: <http://localhost:3000> (redirects to `/en` or `/bn`)
-- Diagnostics: <http://localhost:3000/en/system-status> shows whether the app can reach the API,
-  and whether the API can reach its databases. Available in development only, unless enabled.
+Open http://localhost:3000. It sends you to `/en` or `/bn`. The page http://localhost:3000/en/system-status shows whether the website can reach the API and its databases.
 
-## Commands
+| Variable                           | Needed    | Purpose                                                                                  |
+| ---------------------------------- | --------- | ---------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_API_URL`              | always    | Address of the API (`http://localhost:4000` locally)                                     |
+| `API_PROXY_TARGET`                 | live only | The API's real address. The website forwards `/api/*` there, so cookies stay on one site |
+| `NEXT_PUBLIC_REALTIME_URL`         | live only | Where live updates connect when the API is forwarded                                     |
+| `NEXT_PUBLIC_ENABLE_SYSTEM_STATUS` | no        | Show `/system-status` in a production build                                              |
 
-| Task                                                                 | Command                                                           |
-| -------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| Develop                                                              | `npm run dev`                                                     |
-| Lint / format check                                                  | `npm run lint` / `npm run format:check`                           |
-| Type check                                                           | `npm run typecheck`                                               |
-| Unit tests                                                           | `npm test`                                                        |
-| End-to-end + accessibility tests                                     | `npm run test:e2e` (first run: `npx playwright install chromium`) |
-| Build / start                                                        | `npm run build` / `npm start`                                     |
-| Regenerate API types from `openapi/openapi.json`                     | `npm run api:types`                                               |
-| Copy the latest spec from a sibling server checkout, then regenerate | `npm run api:sync`                                                |
+`NEXT_PUBLIC_*` values end up in the browser, so they must never be secret.
 
-## API types
+<details>
+<summary><b>All commands</b></summary>
 
-[`openapi/openapi.json`](openapi/openapi.json) is a copy of the server's OpenAPI document, and
-[`src/types/api.generated.ts`](src/types/api.generated.ts) is generated from it. When the API
-changes, check out both repositories side by side (`civiceye_client_side/` next to
-`civiceye_server_side/`), run `npm run api:sync`, and commit both files. CI fails if the generated
-types do not match the committed spec.
+| Task                                                                              | Command                                                            |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Develop                                                                           | `npm run dev`                                                      |
+| Lint / format check / type check                                                  | `npm run lint` / `npm run format:check` / `npm run typecheck`      |
+| Unit tests                                                                        | `npm test`                                                         |
+| End-to-end and accessibility tests                                                | `npm run test:e2e` (first time: `npx playwright install chromium`) |
+| Build / start                                                                     | `npm run build` / `npm start`                                      |
+| Regenerate API types from `openapi/openapi.json`                                  | `npm run api:types`                                                |
+| Copy the latest API file from the server folder next to this one, then regenerate | `npm run api:sync`                                                 |
 
-## Environment variables (`.env.local`)
+</details>
 
-`NEXT_PUBLIC_*` values are embedded in the browser bundle at build time and must never be secret.
+<details>
+<summary><b>Notes for developers</b></summary>
 
-| Variable                           | Required | Default | Purpose                                                                  |
-| ---------------------------------- | -------- | ------- | ------------------------------------------------------------------------ |
-| `NEXT_PUBLIC_API_URL`              | yes      | —       | Base URL of the API                                                      |
-| `NEXT_PUBLIC_ENABLE_SYSTEM_STATUS` | no       | `false` | Show `/system-status` in production builds (always shown in development) |
+- **API types:** [`openapi/openapi.json`](openapi/openapi.json) is a copy of the server's API file, and [`src/types/api.generated.ts`](src/types/api.generated.ts) is generated from it. After an API change, keep both repositories side by side, run `npm run api:sync`, and commit both files.
+- **Map worker:** MapLibre looks for its background worker next to its own code, which doesn't exist after bundling. [`scripts/copy-map-worker.mjs`](scripts/copy-map-worker.mjs) copies it to `public/vendor/` before `dev` and `build`.
+- **Text:** all wording is in [`src/messages/en.json`](src/messages/en.json) and [`src/messages/bn.json`](src/messages/bn.json). Dates use the `Asia/Dhaka` time zone. The Bangla text still needs a review by a native speaker.
+- **Rules live on the server:** pages hide what a user can't do, but every rule is enforced by the API.
 
-## Pages
+</details>
 
-| Path                                          | Purpose                                                                                                                                       |
-| --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/sign-in`, `/register`                       | Sign in; create an account                                                                                                                    |
-| `/verify-email#token=…`                       | Opened from the verification email                                                                                                            |
-| `/forgot-password`, `/reset-password#token=…` | Request and complete a password reset                                                                                                         |
-| `/two-factor`, `/two-factor/setup`            | Two-factor code at sign-in; set up an authenticator app                                                                                       |
-| `/account`                                    | Profile, password, two-factor status and signed-in devices                                                                                    |
-| `/reports`, `/reports/[id]`                   | Public reports (no reporter, location rounded to about 100 m) and one report; the reporter sees the exact location, photos, edit and withdraw |
-| `/reports/new`                                | Report an issue: category, photos (uploaded straight to storage), map pin / device location / coordinates, visibility                         |
-| `/reports/mine`                               | The signed-in citizen's reports with a count per status                                                                                       |
-| `/admin/reports/triage`                       | Super Admins assign reports no single organization covers                                                                                     |
-| `/organizations/[id]/reports`                 | Review queue for Org Admins and Reviewers, by status tab                                                                                      |
-| `/organizations/[id]/reports/[reportId]`      | Review workspace: decisions, information requests, transfer, internal notes, public updates                                                   |
-| `/admin/reports/[reportId]`                   | Super Admin read-only view of any report (audited), with moderation of public updates                                                         |
-| `/work`, `/work/[taskId]`                     | Worker tasks and availability; accept, start, progress, return and submit completed work                                                      |
-| `/map`                                        | Public map of reports with grouped pins, filters and organization areas; a list view is linked for keyboard and screen-reader users           |
-| `/notifications`                              | Your notifications; the bell in the header shows the unread count and pages update live                                                       |
-| `/admin/delivery-health`                      | Super Admins: events and emails that could not be delivered, with retry                                                                       |
+## ✅ Quality checks
 
-All paths are prefixed with the language (`/en/…`, `/bn/…`). Email links carry their token in
-the URL fragment; pages read it, then remove it from the address bar and history.
+|     🧪 Unit tests     |     🎭 End-to-end tests     |         🌐 Pages         |  🗣️ Languages  |
+| :-------------------: | :-------------------------: | :----------------------: | :------------: |
+|        **35**         |           **166**           |          **42**          |     **2**      |
+| translations, helpers | desktop and phone, with axe | public, workspace, admin | English, বাংলা |
 
-The session cookie is `HttpOnly`, so the app never sees it. The CSRF token from `/auth/me` is kept
-in memory and sent as `x-csrf-token` on state-changing requests. Pages hide what a user cannot
-do, but every rule is enforced by the API.
+The end-to-end tests run against a production build with a fake API, so they need no server. Every push runs [GitHub Actions](.github/workflows/ci.yml): formatting, lint, the API types check, type checks, unit tests, end-to-end and accessibility tests on desktop and phone, and a dependency audit.
 
-## Maps
+## ☁️ Deployment
 
-The location picker uses [MapLibre GL](https://maplibre.org/) with free
-[OpenFreeMap](https://openfreemap.org/) tiles (OpenStreetMap data, no API key, no service
-guarantee). The provider must be confirmed before launch. Without WebGL the map is replaced by a
-message, and device location or typed coordinates still work.
+| Part       | Platform                                     | Address                                                                                     |
+| ---------- | -------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| 🖥️ Website | Vercel                                       | [civic-eye-client-side.vercel.app](https://civic-eye-client-side.vercel.app)                |
+| ⚙️ API     | Render, with Neon PostgreSQL and Brevo email | [civiceye-api-ra28.onrender.com](https://civiceye-api-ra28.onrender.com/api/v1/health/live) |
 
-MapLibre draws the map in a background worker that it looks for next to its own code, which
-does not exist once Next.js bundles it. `scripts/copy-map-worker.mjs` copies the installed
-worker to `public/vendor/` before `dev` and `build`, and the map points MapLibre at it.
+Every push to `main` redeploys the website. On the free plan the API sleeps after 15 minutes without visitors, so the first page load afterwards can take about a minute. The full guide is in the server repository: [`docs/deploy.md`](https://github.com/Galib-272/CivicEye_server_side/blob/main/docs/deploy.md).
 
-## Localization and accessibility
+## 📂 Repositories
 
-- UI text lives in [`src/messages/en.json`](src/messages/en.json) and
-  [`src/messages/bn.json`](src/messages/bn.json). A unit test checks both have the same keys and
-  placeholders. The Bangla text still needs review by a native speaker.
-- Dates use the `Asia/Dhaka` timezone by default.
-- The target is WCAG 2.2 AA. End-to-end tests run axe checks in both languages.
+| Part                   | Repository                                                                          |
+| ---------------------- | ----------------------------------------------------------------------------------- |
+| 🖥️ Website (this one)  | [Galib-272/CivicEye_client_side](https://github.com/Galib-272/CivicEye_client_side) |
+| ⚙️ API, workers and AI | [Galib-272/CivicEye_server_side](https://github.com/Galib-272/CivicEye_server_side) |
 
-## CI
+## 📄 License
 
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs formatting, lint, the API-types check,
-type checks, unit tests, end-to-end and accessibility tests (desktop and mobile), and a
-production dependency audit.
+© 2026 Syed Ahmad Galib. Built as a portfolio project. No open-source licence has been chosen yet, so all rights are reserved.
+
+<div align="center">
+
+<br />
+
+**Report it. Track it. See it fixed.** 🛠️
+
+⭐ _If CivicEye made you want a better city, give it a star!_
+
+</div>
