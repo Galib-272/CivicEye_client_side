@@ -2,8 +2,6 @@ import { useTranslations } from 'next-intl';
 import { Icon, Logo } from '@/components/ui/icons';
 import { Link } from '@/i18n/navigation';
 
-const REPOSITORY_URL = 'https://github.com/Galib-272/CivicEye_client_side';
-
 export function SiteFooter() {
   const t = useTranslations('Footer');
   const tNav = useTranslations('Nav');
@@ -41,15 +39,6 @@ export function SiteFooter() {
         <div className="space-y-3">
           <Logo />
           <p className="text-muted max-w-xs text-sm leading-relaxed">{t('mission')}</p>
-          <a
-            href={REPOSITORY_URL}
-            className="text-muted hover:text-accent inline-flex items-center gap-2 text-sm font-medium"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            <Icon name="github" className="h-4 w-4" />
-            {t('sourceCode')}
-          </a>
         </div>
         {columns.map((column) => (
           <div key={column.title}>
