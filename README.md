@@ -8,6 +8,7 @@
 [![Live API](https://img.shields.io/badge/Live_API-health_check-2a9d8f?style=for-the-badge&logo=render&logoColor=white)](https://civiceye-api-ra28.onrender.com/api/v1/health/live)
 [![Server repo](https://img.shields.io/badge/Server_repo-GitHub-264653?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Galib-272/CivicEye_server_side)
 [![How to use](https://img.shields.io/badge/How_to_use-step_by_step_guide-e9c46a?style=for-the-badge&logo=readthedocs&logoColor=white)](HOW_TO_USE.md)
+[![Video guide](https://img.shields.io/badge/Video_guide-watch_10_min-e76f51?style=for-the-badge&logo=youtube&logoColor=white)](https://github.com/Galib-272/CivicEye_client_side/releases/download/video-guide/CivicEye-how-to-use.mp4)
 
 ![Next.js 16](https://img.shields.io/badge/Next.js_16-000000?style=flat-square&logo=nextdotjs&logoColor=white)
 ![React 19](https://img.shields.io/badge/React_19-149ECA?style=flat-square&logo=react&logoColor=white)
@@ -63,6 +64,12 @@ Potholes, broken streetlights, blocked drains, piles of rubbish. Take a photo, d
 | ✅ **Verify & close**  | Administrator → Citizen → Administrator                | **Approved** → the citizen says **Yes, it is fixed** → **Close report**                     |
 
 It uses example accounts (`test@superadmin.com`, `test@admin.com`, `test@worker.com`, `test@citizen.com`), shows the other choices at each step (ask the citizen a question, reject, decline, reopen), and ends with a **quick fixes** table for the usual problems: missing emails, faded buttons, "Not yet assigned" reports and invitation errors.
+
+### ▶ Prefer to watch? There is a video guide
+
+[![Watch the CivicEye video guide](docs/video-guide.jpg)](https://github.com/Galib-272/CivicEye_client_side/releases/download/video-guide/CivicEye-how-to-use.mp4)
+
+A **10-minute walkthrough** of the same 18 steps, with a voice-over and on-screen captions: every click, every email, and the two-factor code on the phone. Click the picture to open the video, or find it on the **[video guide release page](https://github.com/Galib-272/CivicEye_client_side/releases/tag/video-guide)**.
 
 ## ✨ Features
 

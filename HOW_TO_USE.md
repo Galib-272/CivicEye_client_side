@@ -4,6 +4,8 @@ This guide is for people who have never used CivicEye. It follows **one real pro
 
 Website: **https://civic-eye-client-side.vercel.app**
 
+Prefer to watch? **[▶ Watch the 10-minute video guide](https://github.com/Galib-272/CivicEye_client_side/releases/download/video-guide/CivicEye-how-to-use.mp4)**: the same 18 steps with a voice-over.
+
 ---
 
 ## The four people in this guide
