@@ -7,6 +7,7 @@
 [![Live website](https://img.shields.io/badge/Live_website-open_CivicEye-e76f51?style=for-the-badge&logo=vercel&logoColor=white)](https://civic-eye-client-side.vercel.app)
 [![Live API](https://img.shields.io/badge/Live_API-health_check-2a9d8f?style=for-the-badge&logo=render&logoColor=white)](https://civiceye-api-ra28.onrender.com/api/v1/health/live)
 [![Server repo](https://img.shields.io/badge/Server_repo-GitHub-264653?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Galib-272/CivicEye_server_side)
+[![How to use](https://img.shields.io/badge/How_to_use-step_by_step_guide-e9c46a?style=for-the-badge&logo=readthedocs&logoColor=white)](HOW_TO_USE.md)
 
 ![Next.js 16](https://img.shields.io/badge/Next.js_16-000000?style=flat-square&logo=nextdotjs&logoColor=white)
 ![React 19](https://img.shields.io/badge/React_19-149ECA?style=flat-square&logo=react&logoColor=white)
@@ -48,6 +49,21 @@ Potholes, broken streetlights, blocked drains, piles of rubbish. Take a photo, d
 
 </div>
 
+## 📖 New here? Start with the how-to-use guide
+
+**[`HOW_TO_USE.md`](HOW_TO_USE.md)** is the quickest way to explore CivicEye. It walks through **one pothole report from start to finish** in 18 short steps, in plain words, telling you exactly **where to click and what to type** for every role:
+
+| Part                   | Who                                                    | What happens                                                                                |
+| ---------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| 🛠️ **Setup (once)**    | Super Admin → Administrator → Worker                   | Create and verify the city organization, choose its problem types and area, invite the team |
+| 📸 **Report**          | Citizen                                                | Create an account, verify the email, report the problem with photos and a map pin           |
+| 🧭 **Route**           | Super Admin (only if no organization covers that spot) | Send the report to the right organization from **Reports to assign**                        |
+| 🏛️ **Review & assign** | Administrator                                          | **Start review** → **Accept** → **Assign a worker**                                         |
+| 🦺 **Repair**          | Worker                                                 | **Accept task** → **Start work** → **Submit for verification** with after photos            |
+| ✅ **Verify & close**  | Administrator → Citizen → Administrator                | **Approved** → the citizen says **Yes, it is fixed** → **Close report**                     |
+
+It uses example accounts (`test@superadmin.com`, `test@admin.com`, `test@worker.com`, `test@citizen.com`), shows the other choices at each step (ask the citizen a question, reject, decline, reopen), and ends with a **quick fixes** table for the usual problems: missing emails, faded buttons, "Not yet assigned" reports and invitation errors.
+
 ## ✨ Features
 
 ### 🙋 For citizens
@@ -57,6 +73,7 @@ Potholes, broken streetlights, blocked drains, piles of rubbish. Take a photo, d
 - **Follow your reports:** a timeline of every status, information requests you can answer, and an "Is it fixed?" button at the end
 - **Live notifications:** the bell updates the moment something changes, with no refresh
 - **Continue with Google:** sign up or sign in with one click. It works for every account, including organization staff and Super Admins, and two-factor codes are still asked for
+- **Live numbers on the home page:** public reports and fixed problems (resolved and closed) refresh every minute and when you return to the tab
 - **Secure account:** email verification, password reset, two-factor codes, and a list of signed-in devices you can sign out
 
 ### 🏛️ For city organizations
@@ -179,7 +196,7 @@ Open http://localhost:3000. It sends you to `/en` or `/bn`. The page http://loca
 
 |     🧪 Unit tests     |     🎭 End-to-end tests     |         🌐 Pages         |  🗣️ Languages  |
 | :-------------------: | :-------------------------: | :----------------------: | :------------: |
-|        **38**         |           **192**           |          **43**          |     **2**      |
+|        **38**         |           **194**           |          **43**          |     **2**      |
 | translations, helpers | desktop and phone, with axe | public, workspace, admin | English, বাংলা |
 
 The end-to-end tests run against a production build with a fake API, so they need no server. On top of that, every role (citizen, Super Admin, Org Admin, reviewer and worker) has been tested by hand against the real API, taking one report from "submitted" to "fixed and confirmed". Every push runs [GitHub Actions](.github/workflows/ci.yml): formatting, lint, the API types check, type checks, unit tests, end-to-end and accessibility tests on desktop and phone, and a dependency audit.
