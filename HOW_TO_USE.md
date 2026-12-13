@@ -322,7 +322,7 @@ Status: **Awaiting verification**. The task moves to **Waiting for verification*
 Signed in as `test@admin.com` (the bell shows _"Completed work is waiting for verification."_):
 
 1. Left menu → **Review reports** → **To verify** tab → open the report.
-2. In the **Work** box, click **Verify the work**.
+2. Scroll down to the **Verify the work** box (it is a box on the page, not a button).
 3. Compare **Before (report photos)** with **After (completion photos)**.
 4. **Result:** choose one:
    - **Approved** (what we do here): the work is good.
