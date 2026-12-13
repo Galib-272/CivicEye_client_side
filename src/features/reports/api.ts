@@ -126,14 +126,19 @@ export function useMySummary() {
 }
 
 /** Public list; returns the items plus the total so pages can be counted. */
-export function usePublicReports(query: {
-  page: number;
-  categoryId?: string;
-  status?: ReportStatus;
-}) {
+/** Pass `live` to refetch every minute and when the visitor returns to the tab. */
+export function usePublicReports(
+  query: {
+    page: number;
+    categoryId?: string;
+    status?: ReportStatus;
+  },
+  options: { live?: boolean } = {},
+) {
   return useQuery({
     queryKey: ['reports', 'public', query],
     placeholderData: keepPreviousData,
+    ...(options.live && { refetchInterval: 60_000, refetchOnWindowFocus: true }),
     queryFn: async () => {
       const result = await apiClient().GET('/api/v1/reports', {
         params: { query: { ...query, limit: 20 } },

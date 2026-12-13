@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { mockApi, signedOut } from './mock-api';
 
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
@@ -51,6 +52,25 @@ test.describe('landing page', () => {
     expect(response.headers()['x-content-type-options']).toBe('nosniff');
     expect(response.headers()['x-powered-by']).toBeUndefined();
   });
+});
+
+test('the landing page counts closed reports as resolved', async ({ page }) => {
+  const totals: Record<string, number> = { all: 9, RESOLVED: 2, CLOSED: 3 };
+  await mockApi(page, {
+    ...signedOut,
+    'GET /categories': () => ({ status: 200, body: { success: true, data: [] } }),
+    'GET /reports': (route) => {
+      const status = new URL(route.request().url()).searchParams.get('status') ?? 'all';
+      return {
+        status: 200,
+        body: { success: true, data: [], meta: { total: totals[status] ?? 0, totalPages: 1 } },
+      };
+    },
+  });
+  await page.goto('/en');
+  const stats = page.getByRole('definition');
+  await expect(stats.nth(0)).toHaveText('9');
+  await expect(stats.nth(1)).toHaveText('5');
 });
 
 test.describe('system status page', () => {

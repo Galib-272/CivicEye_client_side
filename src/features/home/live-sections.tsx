@@ -67,8 +67,11 @@ function Stat({
 /** Real numbers from the public API; a dash when the API cannot be reached. */
 export function HomeStats() {
   const t = useTranslations('Home');
-  const all = usePublicReports({ page: 1 });
-  const resolved = usePublicReports({ page: 1, status: 'RESOLVED' });
+  const all = usePublicReports({ page: 1 }, { live: true });
+  // A closed report was fixed first, so it counts as resolved too.
+  const resolved = usePublicReports({ page: 1, status: 'RESOLVED' }, { live: true });
+  const closed = usePublicReports({ page: 1, status: 'CLOSED' }, { live: true });
+  const fixed = resolved.data && closed.data ? resolved.data.total + closed.data.total : undefined;
   const categories = useCategories();
 
   return (
@@ -84,8 +87,8 @@ export function HomeStats() {
         color="text-brand"
       />
       <Stat
-        value={resolved.data?.total}
-        failed={resolved.isError}
+        value={fixed}
+        failed={resolved.isError || closed.isError}
         label={t('statResolved')}
         icon="check"
         color="text-sea-ink"
