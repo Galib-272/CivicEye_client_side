@@ -226,7 +226,17 @@ Every push to `main` redeploys the website. On the free plan the API sleeps afte
 
 ## 📄 License
 
-© 2026 Syed Ahmad Galib. All rights reserved.
+**CivicEye is proprietary software and is not open-source.**
+
+© 2026 **Syed Ahmad Galib**. All rights reserved.
+
+You may view this repository for personal inspection and evaluation. Copying, modifying, redistributing, publishing, or using this project's source code or substantial portions of it without prior written permission from the copyright holder is prohibited.
+
+### License Documents
+
+- **Client Side:** [View Client Side License](https://github.com/Galib-272/CivicEye_client_side/blob/main/LICENSE.md)
+
+For permission requests, please open an issue in the respective repository.
 
 <div align="center">
 
@@ -234,6 +244,6 @@ Every push to `main` redeploys the website. On the free plan the API sleeps afte
 
 **Report it. Track it. See it fixed.** 🛠️
 
-⭐ _If CivicEye made you want a better city, give it a star!_
+⭐ _If you find this project interesting, consider giving the repository a star!_
 
 </div>
